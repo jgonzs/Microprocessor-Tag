@@ -4,15 +4,12 @@ title: "Project Proposal Specs"
 
 ## IR Implementation
 
-- [ ] Each player unit fires a coded IR packet when the trigger is pressed.
-- [ ] FPGA generates a 38 kHz IR carrier, verified with an oscilloscope capture.
 - [ ] A player unit registers a hit on its single hit zone when struck by the other player's blaster from at least 5 m indoors.
 - [ ] Hits are not registered from a player's own shots or from stray IR sources (e.g., a TV remote).
 
 ## Game Logic and Data
 
-- [ ] Game progresses through start, play, out, and game over states, with a reset returning both units to start.
-- [ ] A valid hit decrements the hit player's health.
+- [ ] Game progresses through a 2–5 s wait sequence, a "DRAW!" sound effect, and a declaration of a winner.
 
 ## Display and Audio Feedback
 
@@ -24,5 +21,5 @@ title: "Project Proposal Specs"
 ## Web Server and Scoreboard
 
 - [ ] MCU sends hit events to the ESP8266 over UART, and the ESP8266 delivers them to the laptop server.
-- [ ] Laptop server logs hit events from both player units.
+- [ ] Laptop server starts the game and displays who won.
 - [ ] Games can be started and reset from the scoreboard web page.
