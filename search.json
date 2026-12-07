@@ -46,21 +46,21 @@
     "href": "projectSpecs.html",
     "title": "Project Proposal Specs",
     "section": "",
-    "text": "Each player unit fires a coded IR packet when the trigger is pressed.\nFPGA generates a 38 kHz IR carrier, verified with an oscilloscope capture.\nA player unit registers a hit on its single hit zone when struck by the other player’s blaster from at least 5 m indoors.\nHits are not registered from a player’s own shots or from stray IR sources (e.g., a TV remote)."
+    "text": "A player unit registers a hit on its single hit zone when struck by the other player’s blaster from at least 5 m indoors.\nHits are not registered from a player’s own shots or from stray IR sources (e.g., a TV remote)."
   },
   {
     "objectID": "projectSpecs.html#ir-implementation",
     "href": "projectSpecs.html#ir-implementation",
     "title": "Project Proposal Specs",
     "section": "",
-    "text": "Each player unit fires a coded IR packet when the trigger is pressed.\nFPGA generates a 38 kHz IR carrier, verified with an oscilloscope capture.\nA player unit registers a hit on its single hit zone when struck by the other player’s blaster from at least 5 m indoors.\nHits are not registered from a player’s own shots or from stray IR sources (e.g., a TV remote)."
+    "text": "A player unit registers a hit on its single hit zone when struck by the other player’s blaster from at least 5 m indoors.\nHits are not registered from a player’s own shots or from stray IR sources (e.g., a TV remote)."
   },
   {
     "objectID": "projectSpecs.html#game-logic-and-data",
     "href": "projectSpecs.html#game-logic-and-data",
     "title": "Project Proposal Specs",
     "section": "Game Logic and Data",
-    "text": "Game Logic and Data\n\nGame progresses through start, play, out, and game over states, with a reset returning both units to start.\nA valid hit decrements the hit player’s health."
+    "text": "Game Logic and Data\n\nGame progresses through a 2–5 s wait sequence, a “DRAW!” sound effect, and a declaration of a winner."
   },
   {
     "objectID": "projectSpecs.html#display-and-audio-feedback",
@@ -74,7 +74,7 @@
     "href": "projectSpecs.html#web-server-and-scoreboard",
     "title": "Project Proposal Specs",
     "section": "Web Server and Scoreboard",
-    "text": "Web Server and Scoreboard\n\nMCU sends hit events to the ESP8266 over UART, and the ESP8266 delivers them to the laptop server.\nLaptop server logs hit events from both player units.\nGames can be started and reset from the scoreboard web page."
+    "text": "Web Server and Scoreboard\n\nMCU sends hit events to the ESP8266 over UART, and the ESP8266 delivers them to the laptop server.\nLaptop server starts the game and displays who won.\nGames can be started and reset from the scoreboard web page."
   },
   {
     "objectID": "index.html",
