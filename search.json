@@ -46,35 +46,35 @@
     "href": "projectSpecs.html",
     "title": "Project Proposal Specs",
     "section": "",
-    "text": "A player unit registers a hit on its single hit zone when struck by the other player’s blaster from at least 5 m indoors.\nHits are not registered from a player’s own shots or from stray IR sources (e.g., a TV remote)."
+    "text": "A player unit registers a hit on its single hit zone when struck by the other player’s blaster from at least 3 feet indoors.\nHits are not registered from a player’s own shots or from stray IR sources (e.g., a TV remote)."
   },
   {
     "objectID": "projectSpecs.html#ir-implementation",
     "href": "projectSpecs.html#ir-implementation",
     "title": "Project Proposal Specs",
     "section": "",
-    "text": "A player unit registers a hit on its single hit zone when struck by the other player’s blaster from at least 5 m indoors.\nHits are not registered from a player’s own shots or from stray IR sources (e.g., a TV remote)."
+    "text": "A player unit registers a hit on its single hit zone when struck by the other player’s blaster from at least 3 feet indoors.\nHits are not registered from a player’s own shots or from stray IR sources (e.g., a TV remote)."
   },
   {
     "objectID": "projectSpecs.html#game-logic-and-data",
     "href": "projectSpecs.html#game-logic-and-data",
     "title": "Project Proposal Specs",
     "section": "Game Logic and Data",
-    "text": "Game Logic and Data\n\nGame progresses through a 2–5 s wait sequence, a “DRAW!” sound effect, and a declaration of a winner."
+    "text": "Game Logic and Data\n\nEach round plays an intro, waits a random 2–5 s, then plays “DRAW!”.\nBoth units play “DRAW!” at the same moment, heard as a single sound.\nA player loses if they fire or if they swing the gun significantly before “DRAW!”."
   },
   {
     "objectID": "projectSpecs.html#display-and-audio-feedback",
     "href": "projectSpecs.html#display-and-audio-feedback",
     "title": "Project Proposal Specs",
     "section": "Display and Audio Feedback",
-    "text": "Display and Audio Feedback\n\nAn indicator LCD flashes on a valid hit.\nA hit sound effect plays on each valid hit.\nLCD display animations are stored in the MCU and played via I2C to the LCD.\nDistinct sound effects play for firing, hits, and win/lose."
+    "text": "Display and Audio Feedback\n\nThe LCD plays a flashing hit animation with each valid hit.\nA hit sound plays on each valid hit.\nEach unit announces the winner with corresponding audio as well as a display indicator on its LCD.\nThe time from “DRAW!” to the shot is shown on the LCD in milliseconds."
   },
   {
     "objectID": "projectSpecs.html#web-server-and-scoreboard",
     "href": "projectSpecs.html#web-server-and-scoreboard",
     "title": "Project Proposal Specs",
     "section": "Web Server and Scoreboard",
-    "text": "Web Server and Scoreboard\n\nMCU sends hit events to the ESP8266 over UART, and the ESP8266 delivers them to the laptop server.\nLaptop server starts the game and displays who won.\nGames can be started and reset from the scoreboard web page."
+    "text": "Web Server and Scoreboard\n\nA phone or laptop joins the game’s Wi-Fi network and opens the game page.\nA round can be started from the web page, and the page shows who won and why.\nBoth ESP clicks communicate over Wi-Fi, and one button press starts both units."
   },
   {
     "objectID": "index.html",
