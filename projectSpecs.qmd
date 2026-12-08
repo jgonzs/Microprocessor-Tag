@@ -4,22 +4,24 @@ title: "Project Proposal Specs"
 
 ## IR Implementation
 
-- [ ] A player unit registers a hit on its single hit zone when struck by the other player's blaster from at least 5 m indoors.
+- [ ] A player unit registers a hit on its single hit zone when struck by the other player's blaster from at least 3 feet indoors.
 - [ ] Hits are not registered from a player's own shots or from stray IR sources (e.g., a TV remote).
 
 ## Game Logic and Data
 
-- [ ] Game progresses through a 2–5 s wait sequence, a "DRAW!" sound effect, and a declaration of a winner.
+- [ ] Each round plays an intro, waits a random 2–5 s, then plays "DRAW!".
+- [ ] Both units play "DRAW!" at the same moment, heard as a single sound.
+- [ ] A player loses if they fire or if they swing the gun significantly before "DRAW!".
 
 ## Display and Audio Feedback
 
-- [ ] An indicator LCD flashes on a valid hit.
-- [ ] A hit sound effect plays on each valid hit.
-- [ ] LCD display animations are stored in the MCU and played via I2C to the LCD.
-- [ ] Distinct sound effects play for firing, hits, and win/lose.
+- [ ] The LCD plays a flashing hit animation with each valid hit.
+- [ ] A hit sound plays on each valid hit.
+- [ ] Each unit announces the winner with corresponding audio as well as a display indicator on its LCD.
+- [ ] The time from "DRAW!" to the shot is shown on the LCD in milliseconds.
 
 ## Web Server and Scoreboard
 
-- [ ] MCU sends hit events to the ESP8266 over UART, and the ESP8266 delivers them to the laptop server.
-- [ ] Laptop server starts the game and displays who won.
-- [ ] Games can be started and reset from the scoreboard web page.
+- [ ] A phone or laptop joins the game's Wi-Fi network and opens the game page.
+- [ ] A round can be started from the web page, and the page shows who won and why.
+- [ ] Both ESP clicks communicate over Wi-Fi, and one button press starts both units.
