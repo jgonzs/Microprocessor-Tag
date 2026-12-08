@@ -11,7 +11,7 @@ title: "Project Proposal Specs"
 
 - [ ] Each round plays an intro, waits a random 2–5 s, then plays "DRAW!".
 - [ ] Both units play "DRAW!" at the same moment, heard as a single sound.
-- [ ] A player loses if they fire or if they swing the gun significantly before "DRAW!".
+- [ ] A player loses if they fire before "DRAW!".
 
 ## Display and Audio Feedback
 
