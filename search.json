@@ -60,7 +60,7 @@
     "href": "projectSpecs.html#game-logic-and-data",
     "title": "Project Proposal Specs",
     "section": "Game Logic and Data",
-    "text": "Game Logic and Data\n\nEach round plays an intro, waits a random 2–5 s, then plays “DRAW!”.\nBoth units play “DRAW!” at the same moment, heard as a single sound.\nA player loses if they fire or if they swing the gun significantly before “DRAW!”."
+    "text": "Game Logic and Data\n\nEach round plays an intro, waits a random 2–5 s, then plays “DRAW!”.\nBoth units play “DRAW!” at the same moment, heard as a single sound.\nA player loses if they fire before “DRAW!”."
   },
   {
     "objectID": "projectSpecs.html#display-and-audio-feedback",
