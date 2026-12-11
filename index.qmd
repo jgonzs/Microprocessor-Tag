@@ -1,9 +1,127 @@
 ---
 title: "E155 Final Project"
+subtitle: "Cowboy Duel: Two-Player Infrared Quick-Draw Laser Tag"
 ---
 
-## Project Description
+## Abstract
 
-### Overview
+We built a two-player infrared "cowboy duel". Each player wears a vest unit and carries a blaster, both run by one E155 development board (iCE40 UP5K FPGA + STM32L432KC MCU). After a round starts, both units wait the same random 2–5 s and call **"DRAW!"** together. The first player to hit the other's IR receiver wins. Firing early, or not firing within 5 s, loses.
 
-We will build a two-player infrared laser tag system in which each player carries a blaster and a wearable target, both driven by one E155 development board (iCE40 UP5K FPGA + STM32L432KC MCU). Pulling the trigger fires a coded IR packet; when another player's receivers decode it, their unit registers a hit, flashes its LEDs, plays a sound effect, and reports the hit over Wi-Fi to a laptop scoreboard.
+The FPGA sends and decodes the IR packets: a 38 kHz carrier carrying the player's ID, checked by a pulse-width state machine that rejects corrupted packets and the player's own shots. The MCU runs the game, plays sounds through its DAC with DMA, and drives a 16×2 LCD. Each MCU talks to an ESP8266 over UART, and the two ESP8266s exchange messages over Wi-Fi to start rounds together, line up DRAW and agree on a winner.
+
+All source code is in the [Laser_Tag_Code_PCB GitHub repository](https://github.com/bphung-01/Laser_Tag_Code_PCB).
+
+## Demo Video
+
+<!--
+  Add the demo video here when it is ready. Two options:
+
+  1. YouTube (or another site Quarto supports):
+     {{< video https://www.youtube.com/watch?v=VIDEO_ID >}}
+
+  2. Google Drive (share the file as "Anyone with the link", then use the /preview URL):
+     <iframe src="https://drive.google.com/file/d/FILE_ID/preview" width="100%" height="480" allow="autoplay" allowfullscreen></iframe>
+
+  Course naming convention for the Drive upload: <LastName1>_<LastName2>_<VideoName>
+-->
+
+## How a Round Works
+
+1. The units power up and their ESP8266s link over the `LaserTagDuel` Wi-Fi network.
+2. A player opens `http://192.168.4.1` on a phone and presses **Start duel** (or SW3 on either board).
+3. Both units play the intro while the players stay holstered.
+4. After the same random 2–5 s wait, both units play **"DRAW!"**.
+5. The first valid hit wins. The winner hears "you win" and sees their reaction time on the LCD; the loser sees a hit animation and hears "you lose".
+6. Firing before DRAW, or not firing within 5 s, loses immediately.
+
+## System Block Diagram
+
+![Block diagram of one player unit: FPGA blocks (blue), MCU blocks (red) and external parts. The SPI link was later removed ([why](fpga.qmd#spi-link-hard-ip)), and the IMU labelled BNO055 is the BMI160.](images/block-diagram-hand.png){#fig-block}
+
+The design splits the work by timing needs:
+
+- **FPGA:** microsecond timing. It handles the carrier, packet encoding and decoding, and filtering hits by player ID, and sends the MCU one FIRE edge per shot and one HIT edge per valid hit.
+- **MCU:** game state, audio, LCD, IMU and the serial link to the ESP8266.
+- **ESP8266:** Wi-Fi only. It hosts the phone page and relays `#LT:` messages between the two MCUs.
+
+Details are on the [FPGA Design](fpga.qmd) and [MCU Design](mcu.qmd) pages.
+
+## The IR Link
+
+Each shot is a short packet identifying the shooter, with timing based on Sony's SIRC remote protocol (0.6 ms base unit):
+
+| Element | Carrier on (mark) | Carrier off (space) |
+|---|---|---|
+| Header | 1.8 ms | 0.6 ms |
+| Bit `1` | 1.2 ms | 0.6 ms |
+| Bit `0` | 0.6 ms | 0.6 ms |
+| End of packet | — | 4.8 ms before the next shot |
+
+The 8 data bits are the 4-bit shooter ID followed by its inverse (MSB first). The inverse is an error check: noise almost never produces an ID followed by its exact complement.
+
+| Player | ID | Packet sent |
+|---|---|---|
+| Player 1 | `1010` | `1010 0101` |
+| Player 2 | `1100` | `1100 0011` |
+
+![Player 1's IR packet. Shaded blocks are 38 kHz carrier bursts.](images/ir-packet-p1.svg){#fig-ir-packet}
+
+![Oscilloscope trace of the TSOP4838 output for a Player 1 packet.](images/scope-ir-packet-p1.png){#fig-scope-packet}
+
+Both IDs have four 1s and four 0s, so every packet lasts 1.8 + 0.6 + 4 × 1.8 + 4 × 1.2 = **14.4 ms**, plus a 4.8 ms gap. The shortest mark (0.6 ms) is about 23 carrier cycles, well above the TSOP4838's minimum burst length.
+
+The TSOP4838 strips the carrier and outputs a low pulse per burst, which the FPGA times to tell a header, `1` and `0` apart ([thresholds](fpga.qmd#ir-decoder)). A packet is a hit only if the second nibble is the complement of the first **and** the ID is the *other* player's, so a unit can never hit itself.
+
+## New Hardware
+
+These parts and peripherals were not covered in the E155 labs:
+
+- **TSOP4838 IR receiver (Vishay).** A photodiode, automatic-gain amplifier, 38 kHz band-pass filter and demodulator in one package. Its output goes low during a 38 kHz burst and ignores unmodulated light, so the FPGA only measures pulse widths. The AGC needs short gaps between bursts, hence the 0.6 ms spaces.
+- **940 nm IR LED with a 2N3906 PNP driver.** An FPGA pin can't supply enough current for useful range, so it switches the transistor and the LED current comes from the 3.3 V supply.
+- **BMI160 6-axis IMU (Bosch).** Read over hardware I2C1 at 100 Hz to detect an early draw (gyro swing over 0.5 s) and barrel elevation at the shot (gravity). *Disabled in the final build (`IMU_ENABLED 0`).*
+- **16×2 HD44780 LCD on a PCF8574 I2C backpack.** Driven in 4-bit mode over bit-banged I2C on PA8/PA12, since every hardware I2C pin pair was taken. A separate bus also keeps the backpack's 5 V pull-ups off the 3.3 V IMU.
+- **DAC + DMA audio and an LM386 amplifier.** TIM6 triggers the DAC at 8 kHz while DMA streams 8-bit samples from flash, so the CPU only starts each sound. The LM386 drives an 8 Ω speaker.
+- **Custom ESP8266 firmware (`lasertag_link.ino`).** Replaces the course firmware so the two ESP8266s can talk over UDP while one still serves the phone page. We also wrote a Nucleo-based programmer (`ESP_Programmer/`) to flash the ESP click over the board's USB cable.
+
+## Schematic
+
+![Schematic of one player unit on the E155 development board. In the final firmware the IMU is on PB6/PB7 and the LCD on PA8/PA12, and the SPI lines are unused. Full pinout: [MCU Design](mcu.qmd#pin-assignments).](images/schematic-hand.png){#fig-schematic}
+
+## Mechanical Design
+
+The vest unit and blaster were designed in SolidWorks and 3D-printed. The vest (about 8.0 × 6.5 × 2.75 in) has a base with a recess for the development board and a pocket for the battery, plus a removable top plate that carries the LCD and speaker. Corner posts leave 1.25 in of clearance for wiring, the open sides keep the electronics accessible, and slots in the back take Velcro straps. The blaster holds the trigger, IR LED and IMU.
+
+::: {layout-ncol=2}
+![Full vest assembly (base and top plate).](images/cad-vest-assembly.png){#fig-cad-assembly}
+
+![Vest top plate, with cut-outs for the LCD and the speaker mount.](images/cad-vest-top-plate.png){#fig-cad-plate}
+
+![Vest base without the top plate: board recess (left) and battery pocket (right).](images/cad-vest-base.png){#fig-cad-base}
+
+![Back of the vest, showing the slots for the straps.](images/cad-vest-back.png){#fig-cad-back}
+:::
+
+![Blaster body.](images/cad-blaster.png){#fig-cad-blaster width=60%}
+
+
+The vest and blaster CAD and STL files are in the [`CAD/`](https://github.com/bphung-01/Laser_Tag_Code_PCB/tree/main/CAD) folder of the repository.
+
+## Bill of Materials
+
+| Component | Part Number | Qty | Unit Cost | Total | Source |
+|---|---|---:|---:|---:|---|
+| E155 Development Board (iCE40 UP5K + STM32L432KC) | — | 2 | $0.00 | $0.00 | Already owned |
+| WiFi ESP click (ESP8266) | — | 2 | $0.00 | $0.00 | Digital Lab |
+| 8 Ω speaker | 701715519671 | 1 | $9.99 | $9.99 | Ordered |
+| Anker USB battery pack | — | 2 | $0.00 | $0.00 | Stockroom |
+| 940 nm IR LED | OED-EL-1L1 | 10 | $0.00 | $0.00 | Stockroom |
+| IR receiver module | TSOP4838 | 5 | $0.00 | $0.00 | Stockroom |
+| 16×2 I2C LCD | LCD1602 + PCF8574 | 2 | $0.00 | $0.00 | 1 ordered, 1 already owned |
+| 6-axis IMU | BMI160 | 2 | $0.00 | $0.00 | Stockroom |
+| Velcro straps | — | 4 | $0.00 | $0.00 | Makerspace |
+| 3D-printed housings | — | 2 | $0.00 | $0.00 | Makerspace |
+| Laptop / phone (web page) | — | 1 | $0.00 | $0.00 | Already owned |
+| **Total** | | | | **$9.99** | |
+
+: Bill of materials. The live spreadsheet is [here](https://docs.google.com/spreadsheets/d/13bRpZxdt_8ipOBhQL8Q-iVgm8mFkh8kO3NTixoq8EJ8/edit?usp=sharing). {#tbl-bom}
+

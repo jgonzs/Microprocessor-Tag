@@ -1,3 +1,57 @@
 ---
 title: "Results"
 ---
+
+## Summary
+
+The duel works end to end: **Start duel** on the phone starts both units, they call "DRAW!" together, and the first valid hit decides the round, with results on both LCDs, the speakers and the web page. All twelve specifications were met at the final checkoff.
+
+## IR Link Verification
+
+The IR link was the riskiest part, so we tested it first. In @fig-scope-result the header (1.8 ms), `1` marks (1.2 ms) and `0` marks (0.6 ms) match the design, and the bits read `1010 0101`.
+
+![TSOP4838 output for a Player 1 packet, captured on a Keysight oscilloscope.](images/scope-ir-packet-p1.png){#fig-scope-result}
+
+| Quantity | Design value | Result |
+|---|---|---|
+| Carrier frequency | 38 kHz | 37.97 kHz (24 MHz / 632) |
+| Packet length (header to last bit) | 14.4 ms | Matches scope trace |
+| Packet + guard gap (min. time between shots) | 19.2 ms | — |
+| Indoor range, lab lights on | ≥ 3 ft | Reliable decoding at 3 ft |
+| Own shots registered as hits | never | Rejected (ID filter) |
+| Stray IR (iPhone IR blaster) | rejected | Rejected (fails the `{ID, ~ID}` check) |
+
+
+## Specification Results
+
+### IR Implementation
+
+| Specification | Status | How it was met |
+|---|---|---|
+| A player unit registers a hit when struck by the other player's blaster from at least 3 ft indoors. | ✅ Met | Tested in the digital lab with the lights on. The packet was reliably detected and decoded at 3 ft. |
+| Hits are not registered from a player's own shots or from stray IR sources (e.g., a TV remote). | ✅ Met | Each unit accepts only packets carrying the *other* player's ID. Signals from an iPhone IR blaster fail the complement check and are rejected. |
+
+### Game Logic and Data
+
+| Specification | Status | How it was met |
+|---|---|---|
+| Each round plays an intro, waits a random 2–5 s, then plays "DRAW!". | ✅ Met | Both units play the intro and then stay silent for the random wait chosen by the leader. |
+| Both units play "DRAW!" at the same moment, heard as a single sound. | ✅ Met | The leader sends the wait time in `START`, measures the round trip to `ACK`, and delays its own DRAW by half of it. Both clocks are trimmed to their 32.768 kHz crystals. |
+| A player loses if they fire before "DRAW!". | ✅ Met | A FIRE interrupt before DRAW is a misfire. The unit sends `LOST` and the other unit wins. |
+
+### Display and Audio Feedback
+
+| Specification | Status | How it was met |
+|---|---|---|
+| The LCD plays a flashing hit animation with each valid hit. | ✅ Met | Blocks burst out from the centre of the LCD, the result text appears, and the backlight flashes. |
+| A hit sound plays on each valid hit. | ✅ Met | Queued after the unit's own "pew" if that is still playing. |
+| Each unit announces the winner with audio and an LCD indicator. | ✅ Met | Winner: "you win" sound and *YOU WIN!*. Loser: "you lose" sound and *YOU LOSE*. |
+| The time from "DRAW!" to the shot is shown on the LCD in milliseconds. | ✅ Met | The winner's LCD shows *Shot ___ ms*, and the loser's shows *Hit at ___ ms*. |
+
+### Web Server and Scoreboard
+
+| Specification | Status | How it was met |
+|---|---|---|
+| A phone or laptop joins the game's Wi-Fi network and opens the game page. | ✅ Met | Player 1's ESP8266 hosts the `LaserTagDuel` network and serves the page at `192.168.4.1`. |
+| A round can be started from the web page, and the page shows who won and why. | ✅ Met | **Start duel** starts both units. The page shows the winner and the reason (hit, fired early, too slow, and so on). |
+| Both ESP clicks communicate over Wi-Fi, and one button press starts both units. | ✅ Met | The ESPs exchange `START` / `ACK` / `LOST` messages over UDP. |

@@ -58,22 +58,7 @@ The MCU runs the game logic, audio, and communication:
 
 ## System Diagram
 
-```{mermaid}
-flowchart LR
-  BTN[Trigger button] -->|GPIO / EXTI| MCU
-  subgraph Board[E155 Board]
-    MCU[STM32L432KC]
-    FPGA[iCE40 UP5K]
-    MCU <-->|SPI| FPGA
-    FPGA -->|hit IRQ| MCU
-  end
-  FPGA -->|38 kHz PWM via transistor| IRLED[940 nm IR LED]
-  RX[IR receivers x2-6] -->|demodulated digital| FPGA
-  FPGA -->|GPIO| LEDS[Indicator LEDs]
-  MCU -->|DAC| AMP[LM386 amp] --> SPK[Speaker]
-  MCU <-->|UART 115200| ESP[ESP8266]
-  ESP <-->|Wi-Fi / HTTP| LAP[Laptop scoreboard]
-```
+![High-level block diagram from the revised proposal.](images/proposal-block-diagram.png){#fig-proposal-block fig-alt="Proposal block diagram: the FPGA handles IR transmit, IR receive and SPI; the MCU handles game state, audio, the scoreboard link and motion sensing, connected to the LCD, LM386 amplifier, ESP8266 and BMI160 IMU."}
 
 ## Projected Timeline
 

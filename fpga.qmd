@@ -1,3 +1,85 @@
 ---
 title: "FPGA Design"
 ---
+
+## Overview
+
+The iCE40 UP5K handles the IR link: it debounces the trigger, generates the 38 kHz carrier, encodes and decodes packets, and decides what counts as a hit. The MCU only sees two signals: a **FIRE** edge when this unit shoots and a **HIT** edge when the other player's shot lands.
+
+Both boards run the same HDL except for `MY_ID` in `ir_test_top.sv` (`4'b1010` = Player 1, `4'b1100` = Player 2).
+
+Source: [`Board 1/FPGA/`](https://github.com/bphung-01/Laser_Tag_Code_PCB/tree/main/Board%201/FPGA)
+
+| Module | Purpose |
+|---|---|
+| [`ir_test_top.sv`](https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/FPGA/ir_test_top.sv) | Top level: oscillator, input synchronizers, trigger debounce, hit filter, interrupt outputs |
+| [`ir_encoder.sv`](https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/FPGA/ir_encoder.sv) | Packet FSM and 38 kHz carrier generator |
+| [`ir_decoder.sv`](https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/FPGA/ir_decoder.sv) | Pulse-width measurement and packet-decoding FSM |
+| [`mcu_spi.sv`](https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/FPGA/mcu_spi.sv) | SPI slave built on the iCE40 hard `SB_SPI` block (written and simulated, not instantiated in the final build) |
+
+## Clocking and Inputs
+
+The internal `HSOSC` (48 MHz ÷ 2) gives a **24 MHz** clock, so the 0.6 ms base unit is exactly 14,400 cycles. All asynchronous inputs pass through two-flop synchronizers.
+
+### Trigger debounce
+
+The debouncer **accepts the first change immediately** (no added delay, even for a quick tap), then ignores the button for 20 ms while it bounces. Each press fires exactly once.
+
+## IR Encoder
+
+A three-state FSM (`IDLE` → `ON` carrier → `OFF` space, repeating for each bit) with one down-counter shared by every mark and space. Packet format: see the [home page](index.qmd#the-ir-link).
+
+| Parameter | Cycles @ 24 MHz | Time |
+|---|---:|---:|
+| `HEADER` | 43,200 | 1.8 ms |
+| `ONE` | 28,800 | 1.2 ms |
+| `ZERO` / `SPACE` | 14,400 | 0.6 ms |
+| `GAP` | 115,200 | 4.8 ms |
+
+**Carrier.** A counter toggles every 316 cycles: 24 MHz / 632 = **37.97 kHz** (0.08 % off 38 kHz). It resets outside `ON` so every burst starts cleanly, and the output is registered: `ir_tx <= (state == ON) && carrier`.
+
+**FIRE interrupt.** `busy` (high for the whole 19.2 ms packet plus gap) drives `fire_int`, giving one rising edge per shot.
+
+## IR Decoder
+
+The decoder detects edges on the synchronized TSOP4838 output. A saturating counter resets on every edge, so at the end of a burst it holds that burst's length, which comparators sort into a bin:
+
+| Constant | Cycles | Time | Meaning |
+|---|---:|---:|---|
+| `MIN_BIT` | 7,200 | 0.3 ms | shorter is noise |
+| `ZERO_ONE` | 21,600 | 0.9 ms | `0` / `1` boundary |
+| `ONE_HDR` | 36,000 | 1.5 ms | `1` / header boundary |
+| `MAX_HDR` | 50,400 | 2.1 ms | longer is noise |
+| `TIMEOUT` | 28,800 | 1.2 ms | no carrier this long mid-packet → abort |
+
+On the 8th bit, if the low nibble is the complement of the high nibble and the ID is `1010` or `1100`, it pulses `hit_p1` or `hit_p2` for one clock.
+
+### Hit filter and HIT interrupt
+
+Only **the other player's** packets count: Player 1 reacts to `hit_p2`, Player 2 to `hit_p1`. The one-clock pulse is stretched to **1 ms** on `hit_int` so the MCU catches it reliably.
+
+## SPI Link (Hard IP)
+
+`mcu_spi.sv` is an SPI slave on the iCE40's hard `SB_SPI` block (mode 0): byte 0 returns a status byte, and `0x01 <ctrl>` sets the blaster's armed bit. It let the MCU arm and disarm the blaster, but on the E155 board the SPI chip-select (PA11) is also the ESP click's **EN** pin, so every transfer switched the ESP8266 off. The duel only needs FIRE and HIT, so the final build leaves SPI out.
+
+## Pin Assignments
+
+| Signal | Direction | FPGA pin | Connects to |
+|---|---|---|---|
+| `fire_n` | in | P34 | SW0 push button (internal pull-up) |
+| `reset_n` | in | P43 | SW1 push button (internal pull-up) |
+| `ir_rx_n` | in | P19 | TSOP4838 OUT |
+| `ir_tx` | out | P13 | 2N3906 base (IR LED driver) |
+| `hit_int` | out | P27 | SW7 switch 4 → MCU PA6 (also lights D4) |
+| `fire_int` | out | P18 | jumper wire → MCU PB0 |
+
+## Verification
+
+Testbenches are in [`Board 1/FPGA/testbenches/`](https://github.com/bphung-01/Laser_Tag_Code_PCB/tree/main/Board%201/FPGA/testbenches). The IR testbenches drive stimulus and print events for checking against the waveforms; the SPI testbench is self-checking.
+
+| Testbench | Stimulus | What to look for |
+|---|---|---|
+| `tb_ir_encoder.sv` | A Player 1 shot, then a Player 2 shot | Mark and space lengths, bit order, and the 19.2 ms `busy` window on `ir_tx` / `busy` |
+| `tb_ir_decoder.sv` | Ideal TSOP-style pulse trains for a P1 packet and a P2 packet | `hit_p1` then `hit_p2` pulse, with `shooter_id` printed as `1010` and `1100` |
+| `tb_ir_test_top.sv` | A trigger press, then an opponent's packet (behavioral `HSOSC` model) | One `fire_int` rising edge and one `hit_int` pulse, with their times printed |
+| `tb_mcu_spi.sv` | MCU-side status reads and control writes, against `sb_spi_model.sv` (a behavioral model of `SB_SPI`) | Prints `PASS`/`FAIL` for each check and a final summary |

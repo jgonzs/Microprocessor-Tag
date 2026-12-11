@@ -6,19 +6,23 @@ toc: false
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6 .team-member}
-![](images/headshot-placeholder.svg){.headshot fig-alt="Headshot of Joaquin Gonzalez-Salgado"}
+![](images/joaquin.jpg){.headshot fig-alt="Headshot of Joaquin Gonzalez-Salgado"}
 
 ### Joaquin Gonzalez-Salgado
+
+Joaquin is an Electrical & Computer Engineering student at Harvey Mudd College (Class of 2028) interested in analog design, PCB layout and bring-up, RF circuits, and embedded systems. He does research in the Analog Circuit Lab on low-noise analog front ends and firmware for USDA instruments, and will be working at Harbringer Motors as a power electronics engineer in the Spring.
 
 [LinkedIn](https://www.linkedin.com/in/joaquin-e-gs/) | [GitHub](https://github.com/jgonzs) | [Portfolio](https://jgonzs.github.io/)
 :::
 
 ::: {.g-col-12 .g-col-md-6 .team-member}
-![](images/headshot-placeholder.svg){.headshot fig-alt="Headshot of Ben Phung"}
+![](images/ben.jpg){.headshot fig-alt="Headshot of Ben Phung"}
 
 ### Ben Phung
 
-[LinkedIn](https://www.linkedin.com) | [GitHub](https://github.com) | [Portfolio](#)
+Ben is an engineering student at Harvey Mudd College (Class of 2028) from Los Angeles, interested in embedded systems, PCB design, robotics, and prototyping. His work includes PCB design and verification for the MuddSub autonomous underwater vehicle, a pediatric bronchoscopy device project, and an internship at DataPillar.
+
+[GitHub](https://github.com/bphung-01) | [Portfolio](https://bphung-01.github.io/hmc-e155-portfolio/)
 :::
 
 :::

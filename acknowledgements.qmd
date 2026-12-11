@@ -1,3 +1,10 @@
 ---
 title: "Acknowledgements"
 ---
+
+We would like to thank the people who helped make this project possible:
+
+- **Professor Spencer** and **Professor Brake**, for their guidance, feedback and help debugging throughout the project.
+- **Jacob Staimpel** in the Engineering Stockroom, for helping us find and source the components we needed.
+- The **HMC Makerspace**, for the straps and 3D printing used in the vest units and blasters.
+- Our **E155 classmates**, for their feedback on our proposal and design along the way.

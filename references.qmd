@@ -24,3 +24,22 @@ title: "References"
 - [STM32L432KC Datasheet](https://hmc-e155.github.io/assets/doc/ds11451-stm32l432kc.pdf)
 - [STM32L432KC Reference Manual](https://hmc-e155.github.io/assets/doc/rm0394-stm32l41xxx42xxx43xxx44xxx45xxx46xxx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
 - [STM32L432KC Programming Manual](https://hmc-e155.github.io/assets/doc/pm0214-stm32-cortexm4-mcus-and-mpus-programming-manual-stmicroelectronics.pdf)
+
+## New Hardware
+
+- [Vishay TSOP48xx IR Receiver Modules Datasheet (TSOP4838)](https://www.vishay.com/docs/82459/tsop48.pdf)
+- [Bosch Sensortec BMI160 6-Axis IMU](https://www.bosch-sensortec.com/products/motion-sensors/imus/bmi160/)
+- [Texas Instruments PCF8574 I2C I/O Expander Datasheet](https://www.ti.com/lit/ds/symlink/pcf8574.pdf)
+- [Texas Instruments LM386 Audio Power Amplifier Datasheet](https://www.ti.com/lit/ds/symlink/lm386.pdf)
+- [onsemi 2N3906 PNP Transistor Datasheet](https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf)
+- [MikroElektronika WiFi ESP click](https://www.mikroe.com/wifi-esp-click)
+
+## Protocols and Software
+
+- [Sony SIRC Infrared Protocol (SB-Projects)](https://www.sbprojects.net/knowledge/ir/sirc.php): basis for our IR packet timing
+- [ESP8266 Arduino Core](https://github.com/esp8266/Arduino): used for the `lasertag_link` ESP8266 firmware
+- [E155 Tutorial: Using printf for MCU Debugging](https://hmc-e155.github.io/tutorials/tutorial-posts/printf-no-uart/)
+
+## Project Code
+
+- [Laser_Tag_Code_PCB GitHub Repository](https://github.com/bphung-01/Laser_Tag_Code_PCB)
