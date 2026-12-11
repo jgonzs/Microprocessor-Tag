@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,15 +38,14 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,18 +78,19 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">E155 Final Project</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -135,7 +135,6 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -143,11 +142,25 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#ir-link-verification" id="toc-ir-link-verification" class="nav-link" data-scroll-target="#ir-link-verification">IR Link Verification</a></li>
+  <li><a href="#specification-results" id="toc-specification-results" class="nav-link" data-scroll-target="#specification-results">Specification Results</a>
+  <ul class="collapse">
+  <li><a href="#ir-implementation" id="toc-ir-implementation" class="nav-link" data-scroll-target="#ir-implementation">IR Implementation</a></li>
+  <li><a href="#game-logic-and-data" id="toc-game-logic-and-data" class="nav-link" data-scroll-target="#game-logic-and-data">Game Logic and Data</a></li>
+  <li><a href="#display-and-audio-feedback" id="toc-display-and-audio-feedback" class="nav-link" data-scroll-target="#display-and-audio-feedback">Display and Audio Feedback</a></li>
+  <li><a href="#web-server-and-scoreboard" id="toc-web-server-and-scoreboard" class="nav-link" data-scroll-target="#web-server-and-scoreboard">Web Server and Scoreboard</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -168,8 +181,211 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>The duel works end to end: <strong>Start duel</strong> on the phone starts both units, they call “DRAW!” together, and the first valid hit decides the round, with results on both LCDs, the speakers and the web page. All twelve specifications were met at the final checkoff.</p>
+</section>
+<section id="ir-link-verification" class="level2">
+<h2 class="anchored" data-anchor-id="ir-link-verification">IR Link Verification</h2>
+<p>The IR link was the riskiest part, so we tested it first. In <a href="#fig-scope-result" class="quarto-xref">Figure&nbsp;1</a> the header (1.8 ms), <code>1</code> marks (1.2 ms) and <code>0</code> marks (0.6 ms) match the design, and the bits read <code>1010 0101</code>.</p>
+<div id="fig-scope-result" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scope-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/scope-ir-packet-p1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scope-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: TSOP4838 output for a Player 1 packet, captured on a Keysight oscilloscope.
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Design value</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Carrier frequency</td>
+<td>38 kHz</td>
+<td>37.97 kHz (24 MHz / 632)</td>
+</tr>
+<tr class="even">
+<td>Packet length (header to last bit)</td>
+<td>14.4 ms</td>
+<td>Matches scope trace</td>
+</tr>
+<tr class="odd">
+<td>Packet + guard gap (min. time between shots)</td>
+<td>19.2 ms</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Indoor range, lab lights on</td>
+<td>≥ 3 ft</td>
+<td>Reliable decoding at 3 ft</td>
+</tr>
+<tr class="odd">
+<td>Own shots registered as hits</td>
+<td>never</td>
+<td>Rejected (ID filter)</td>
+</tr>
+<tr class="even">
+<td>Stray IR (iPhone IR blaster)</td>
+<td>rejected</td>
+<td>Rejected (fails the <code>{ID, ~ID}</code> check)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="specification-results" class="level2">
+<h2 class="anchored" data-anchor-id="specification-results">Specification Results</h2>
+<section id="ir-implementation" class="level3">
+<h3 class="anchored" data-anchor-id="ir-implementation">IR Implementation</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Specification</th>
+<th>Status</th>
+<th>How it was met</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A player unit registers a hit when struck by the other player’s blaster from at least 3 ft indoors.</td>
+<td>✅ Met</td>
+<td>Tested in the digital lab with the lights on. The packet was reliably detected and decoded at 3 ft.</td>
+</tr>
+<tr class="even">
+<td>Hits are not registered from a player’s own shots or from stray IR sources (e.g., a TV remote).</td>
+<td>✅ Met</td>
+<td>Each unit accepts only packets carrying the <em>other</em> player’s ID. Signals from an iPhone IR blaster fail the complement check and are rejected.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="game-logic-and-data" class="level3">
+<h3 class="anchored" data-anchor-id="game-logic-and-data">Game Logic and Data</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Specification</th>
+<th>Status</th>
+<th>How it was met</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Each round plays an intro, waits a random 2–5 s, then plays “DRAW!”.</td>
+<td>✅ Met</td>
+<td>Both units play the intro and then stay silent for the random wait chosen by the leader.</td>
+</tr>
+<tr class="even">
+<td>Both units play “DRAW!” at the same moment, heard as a single sound.</td>
+<td>✅ Met</td>
+<td>The leader sends the wait time in <code>START</code>, measures the round trip to <code>ACK</code>, and delays its own DRAW by half of it. Both clocks are trimmed to their 32.768 kHz crystals.</td>
+</tr>
+<tr class="odd">
+<td>A player loses if they fire before “DRAW!”.</td>
+<td>✅ Met</td>
+<td>A FIRE interrupt before DRAW is a misfire. The unit sends <code>LOST</code> and the other unit wins.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="display-and-audio-feedback" class="level3">
+<h3 class="anchored" data-anchor-id="display-and-audio-feedback">Display and Audio Feedback</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Specification</th>
+<th>Status</th>
+<th>How it was met</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The LCD plays a flashing hit animation with each valid hit.</td>
+<td>✅ Met</td>
+<td>Blocks burst out from the centre of the LCD, the result text appears, and the backlight flashes.</td>
+</tr>
+<tr class="even">
+<td>A hit sound plays on each valid hit.</td>
+<td>✅ Met</td>
+<td>Queued after the unit’s own “pew” if that is still playing.</td>
+</tr>
+<tr class="odd">
+<td>Each unit announces the winner with audio and an LCD indicator.</td>
+<td>✅ Met</td>
+<td>Winner: “you win” sound and <em>YOU WIN!</em>. Loser: “you lose” sound and <em>YOU LOSE</em>.</td>
+</tr>
+<tr class="even">
+<td>The time from “DRAW!” to the shot is shown on the LCD in milliseconds.</td>
+<td>✅ Met</td>
+<td>The winner’s LCD shows <em>Shot ___ ms</em>, and the loser’s shows <em>Hit at ___ ms</em>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="web-server-and-scoreboard" class="level3">
+<h3 class="anchored" data-anchor-id="web-server-and-scoreboard">Web Server and Scoreboard</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Specification</th>
+<th>Status</th>
+<th>How it was met</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A phone or laptop joins the game’s Wi-Fi network and opens the game page.</td>
+<td>✅ Met</td>
+<td>Player 1’s ESP8266 hosts the <code>LaserTagDuel</code> network and serves the page at <code>192.168.4.1</code>.</td>
+</tr>
+<tr class="even">
+<td>A round can be started from the web page, and the page shows who won and why.</td>
+<td>✅ Met</td>
+<td><strong>Start duel</strong> starts both units. The page shows the winner and the reason (hit, fired early, too slow, and so on).</td>
+</tr>
+<tr class="odd">
+<td>Both ESP clicks communicate over Wi-Fi, and one button press starts both units.</td>
+<td>✅ Met</td>
+<td>The ESPs exchange <code>START</code> / <code>ACK</code> / <code>LOST</code> messages over UDP.</td>
+</tr>
+</tbody>
+</table>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -246,30 +462,11 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/jgonzs\.github\.io\/Microprocessor-Tag\/");
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -283,70 +480,8 @@ ul.task-list li input[type="checkbox"] {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -360,7 +495,6 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -523,54 +657,44 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -668,9 +792,6 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

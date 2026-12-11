@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -38,15 +73,14 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,18 +113,19 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">E155 Final Project</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -135,7 +170,6 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -143,11 +177,28 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#software-architecture" id="toc-software-architecture" class="nav-link" data-scroll-target="#software-architecture">Software Architecture</a></li>
+  <li><a href="#duel-state-machine" id="toc-duel-state-machine" class="nav-link" data-scroll-target="#duel-state-machine">Duel State Machine</a>
+  <ul class="collapse">
+  <li><a href="#keeping-two-boards-in-step" id="toc-keeping-two-boards-in-step" class="nav-link" data-scroll-target="#keeping-two-boards-in-step">Keeping two boards in step</a></li>
+  <li><a href="#sound-queue" id="toc-sound-queue" class="nav-link" data-scroll-target="#sound-queue">Sound queue</a></li>
+  </ul></li>
+  <li><a href="#audio-dac-dma" id="toc-audio-dac-dma" class="nav-link" data-scroll-target="#audio-dac-dma">Audio (DAC + DMA)</a></li>
+  <li><a href="#imu-bmi160" id="toc-imu-bmi160" class="nav-link" data-scroll-target="#imu-bmi160">IMU (BMI160)</a></li>
+  <li><a href="#lcd-162-hd44780-via-pcf8574" id="toc-lcd-162-hd44780-via-pcf8574" class="nav-link" data-scroll-target="#lcd-162-hd44780-via-pcf8574">LCD (16×2 HD44780 via PCF8574)</a></li>
+  <li><a href="#wi-fi-esp8266-and-web-page" id="toc-wi-fi-esp8266-and-web-page" class="nav-link" data-scroll-target="#wi-fi-esp8266-and-web-page">Wi-Fi: ESP8266 and Web Page</a></li>
+  <li><a href="#pin-assignments" id="toc-pin-assignments" class="nav-link" data-scroll-target="#pin-assignments">Pin Assignments</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -168,8 +219,348 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>The STM32L432KC runs the game: it reacts to FIRE and HIT, sequences each round, plays sounds, drives the LCD, reads the IMU and messages the other board through the ESP8266. It is bare-metal C (SEGGER Embedded Studio) built on the E155 course drivers. Both boards run the same code except <code>#define PLAYER</code> in <code>duel.c</code>, which must match the FPGA’s <code>MY_ID</code>.</p>
+<p>Source: <a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/tree/main/Board%201/MCU"><code>Board 1/MCU/</code></a></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/src/main.c"><code>main.c</code></a></td>
+<td>Clock, SysTick and peripheral setup, then the main loop</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/src/duel.c"><code>duel.c</code></a></td>
+<td>Duel state machine, board-to-board protocol, sound queue</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/src/fpga.c"><code>fpga.c</code></a></td>
+<td>EXTI interrupts for FIRE (PB0) and HIT (PA6)</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/src/audio.c"><code>audio.c</code></a></td>
+<td>DAC + TIM6 + DMA sound playback</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/src/imu.c"><code>imu.c</code></a></td>
+<td>BMI160 over hardware I2C1: swing and barrel elevation</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/src/lcd.c"><code>lcd.c</code></a>, <a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/src/lcd_ui.c"><code>lcd_ui.c</code></a></td>
+<td>HD44780 driver over bit-banged I2C, and the screens and animations</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/src/web.c"><code>web.c</code></a></td>
+<td>Parses lines from the ESP8266: web requests and <code>#LT:</code> link messages</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/src/STM32L432KC_RCC.c"><code>STM32L432KC_RCC.c</code></a></td>
+<td>80 MHz PLL from the MSI, with the MSI locked to the 32.768 kHz crystal</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/MCU/tools/wav_to_c.py"><code>tools/wav_to_c.py</code></a></td>
+<td>Converts WAV files into 8 kHz, 8-bit C arrays</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="software-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="software-architecture">Software Architecture</h2>
+<p>A cooperative super-loop: interrupts only set flags, and each module has a non-blocking <code>...Service(now_ms)</code> function called every pass, timed by a 1 ms SysTick counter.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    imuService<span class="op">(</span>ms_ticks<span class="op">);</span>    <span class="co">// reads the BMI160 every 10 ms</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    webService<span class="op">(</span>ms_ticks<span class="op">);</span>    <span class="co">// handles complete lines from the ESP8266</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    duelService<span class="op">(</span>ms_ticks<span class="op">);</span>   <span class="co">// game state machine, sound queue</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    lcdUiService<span class="op">(</span>ms_ticks<span class="op">);</span>  <span class="co">// steps LCD animations</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Interrupt</th>
+<th>Source</th>
+<th>Handler does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SysTick</td>
+<td>1 kHz</td>
+<td><code>ms_ticks++</code></td>
+</tr>
+<tr class="even">
+<td>EXTI0</td>
+<td>PB0 rising edge (FPGA <code>fire_int</code>)</td>
+<td>sets <code>fire_edge</code></td>
+</tr>
+<tr class="odd">
+<td>EXTI9_5 (line 6)</td>
+<td>PA6 rising edge (FPGA <code>hit_int</code>)</td>
+<td>sets <code>hit_edge</code></td>
+</tr>
+<tr class="even">
+<td>USART1</td>
+<td>RX byte from ESP8266</td>
+<td>pushes it into a 128-byte ring buffer</td>
+</tr>
+<tr class="odd">
+<td>DMA1 Ch4</td>
+<td>sound transfer complete</td>
+<td>stops TIM6, marks audio idle</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="duel-state-machine" class="level2">
+<h2 class="anchored" data-anchor-id="duel-state-machine">Duel State Machine</h2>
+<p>Each round steps through <code>IDLE</code> → <code>INTRO</code> → <code>WAIT</code> (random delay) → <code>DRAWN</code> (waiting for the shot) → <code>SHOT</code> (waiting for a hit or the other board’s result) → <code>RESULT</code>. Each board only decides whether <strong>it</strong> lost (hit, fired early, swung, aimed badly or too slow) and sends <code>LOST,&lt;reason&gt;</code>; the other board then wins. If both lose, each sees the other’s LOST while in <code>RESULT</code> and shows <strong>NO WINNER</strong>.</p>
+<section id="keeping-two-boards-in-step" class="level3">
+<h3 class="anchored" data-anchor-id="keeping-two-boards-in-step">Keeping two boards in step</h3>
+<p>With no wire between the boards, DRAW is lined up over Wi-Fi:</p>
+<ul>
+<li>The leader picks a random 2–5 s wait (xorshift, seeded from the cycle counter) and sends it in <code>START</code>, so both boards count the same interval.</li>
+<li>The follower starts about half a round trip later, so on <code>ACK</code> the leader adds <code>RTT / 2</code> to its own wait.</li>
+<li>No <code>ACK</code> in 300 ms: resend <code>START</code> (3 tries), then show <em>“No link”</em>.</li>
+<li><code>LOST</code> is sent 3 times, 50 ms apart, in case a UDP packet drops.</li>
+<li>Both MCUs trim their clocks to the 32.768 kHz crystal (<code>MSIPLLEN</code>) so their millisecond counters match.</li>
+</ul>
+</section>
+<section id="sound-queue" class="level3">
+<h3 class="anchored" data-anchor-id="sound-queue">Sound queue</h3>
+<p>A 3-entry queue plays sounds back to back without blocking (e.g.&nbsp;“pew”, then the hit sound, then “you lose”).</p>
+</section>
+</section>
+<section id="audio-dac-dma" class="level2">
+<h2 class="anchored" data-anchor-id="audio-dac-dma">Audio (DAC + DMA)</h2>
+<ul>
+<li><strong>TIM6</strong> overflows at 8 kHz and its TRGO triggers DAC channel 2.</li>
+<li>Each trigger, <strong>DMA1 channel 4</strong> copies the next byte from flash to <code>DHR8R2</code>. The CPU only starts the sound and handles one interrupt at the end.</li>
+<li>Samples are 8-bit unsigned mono (128 = silence), made from WAV files by <code>tools/wav_to_c.py</code> (trims, normalizes, resamples).</li>
+<li>One DMA transfer is at most 65,535 samples (8.1 s).</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sound</th>
+<th style="text-align: right;">Samples</th>
+<th style="text-align: right;">Duration</th>
+<th>Plays when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>intro_sound</code></td>
+<td style="text-align: right;">18,334</td>
+<td style="text-align: right;">2.29 s</td>
+<td>round starts</td>
+</tr>
+<tr class="even">
+<td><code>draw_sound</code></td>
+<td style="text-align: right;">3,232</td>
+<td style="text-align: right;">0.40 s</td>
+<td>DRAW</td>
+</tr>
+<tr class="odd">
+<td><code>shot_sound</code></td>
+<td style="text-align: right;">1,644</td>
+<td style="text-align: right;">0.21 s</td>
+<td>this unit fires</td>
+</tr>
+<tr class="even">
+<td><code>hit_sound</code></td>
+<td style="text-align: right;">3,216</td>
+<td style="text-align: right;">0.40 s</td>
+<td>this unit is hit</td>
+</tr>
+<tr class="odd">
+<td><code>win_sound</code></td>
+<td style="text-align: right;">21,570</td>
+<td style="text-align: right;">2.70 s</td>
+<td>this unit wins</td>
+</tr>
+<tr class="even">
+<td><code>lose_sound</code></td>
+<td style="text-align: right;">29,264</td>
+<td style="text-align: right;">3.66 s</td>
+<td>this unit loses</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>77,260</strong></td>
+<td style="text-align: right;"></td>
+<td>≈ 75 KB of the 256 KB flash</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="imu-bmi160" class="level2">
+<h2 class="anchored" data-anchor-id="imu-bmi160">IMU (BMI160)</h2>
+<p>The BMI160 is on hardware <strong>I2C1</strong> (PB6/PB7, address <code>0x68</code>), read every 10 ms (±2 g, ±1000 °/s).</p>
+<ul>
+<li><strong>Swing:</strong> gyro rotation summed over a 0.5 s ring buffer. Over <strong>70°</strong> before DRAW is a misfire (holster fidgeting measured about 50°).</li>
+<li><strong>Elevation:</strong> barrel angle from gravity, using an integer <code>atan2</code>. More than <strong>±30°</strong> at the shot is a misfire.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The IMU checks are off in the final build (<code>IMU_ENABLED 0</code> in <code>imu.h</code>).</p>
+</div>
+</div>
+</section>
+<section id="lcd-162-hd44780-via-pcf8574" class="level2">
+<h2 class="anchored" data-anchor-id="lcd-162-hd44780-via-pcf8574">LCD (16×2 HD44780 via PCF8574)</h2>
+<p>The PCF8574 backpack drives the HD44780 in <strong>4-bit mode</strong> (P0 = RS, P1 = RW, P2 = EN, P3 = backlight, P4–P7 = D4–D7), using fixed delays from the DWT cycle counter instead of the busy flag.</p>
+<p>I2C is <strong>bit-banged</strong> on PA8/PA12 because the hardware I2C pins were taken. The pins are open-drain and 5 V tolerant, so no level shifter is needed. At start-up the driver scans for the backpack, also trying SDA and SCL swapped.</p>
+<p><code>lcd_ui.c</code> runs the screens as a non-blocking state machine:</p>
+<ul>
+<li><strong>Hit animation:</strong> solid blocks spread out from the centre (8 steps × 25 ms), then the result text, then the backlight flashes 3 times (120 ms steps).</li>
+<li><strong>Alerts:</strong> <em>“** YOU WIN! **”</em>, <em>“!! MISFIRE !!”</em>, <em>“Too slow!”</em>.</li>
+<li><strong>Rest screens:</strong> for example <em>“YOU WIN! / Shot 344 ms”</em> or <em>“YOU LOSE / Fired too early”</em>.</li>
+</ul>
+</section>
+<section id="wi-fi-esp8266-and-web-page" class="level2">
+<h2 class="anchored" data-anchor-id="wi-fi-esp8266-and-web-page">Wi-Fi: ESP8266 and Web Page</h2>
+<p>The ESP click is on <strong>USART1</strong> (PA9/PA10, 125,000 baud). An interrupt fills a ring buffer and <code>uartReadLine()</code> returns complete lines:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Line from ESP</th>
+<th>Meaning</th>
+<th>MCU response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/REQ:</code> (or any unknown path)</td>
+<td>Browser asked for the page</td>
+<td>Send the duel page (<code>duelpage.h</code>)</td>
+</tr>
+<tr class="even">
+<td><code>/REQ:duel</code></td>
+<td><strong>Start duel</strong> pressed</td>
+<td>Start a round as leader, reply with status</td>
+</tr>
+<tr class="odd">
+<td><code>/REQ:duelstate</code></td>
+<td>Page polling (every 500 ms)</td>
+<td>Reply with status</td>
+</tr>
+<tr class="even">
+<td><code>#LT:START,&lt;ms&gt;</code> / <code>ACK,&lt;ms&gt;</code> / <code>LOST,&lt;why&gt;</code></td>
+<td>Message from the other board</td>
+<td>Passed to <code>duelLinkLine()</code></td>
+</tr>
+<tr class="odd">
+<td><code>#LT:LINK,&lt;0/1&gt;</code></td>
+<td>The other ESP is reachable or not</td>
+<td>Updates the idle LCD screen</td>
+</tr>
+</tbody>
+</table>
+<p>The status reply, <code>DL,&lt;phase&gt;,&lt;result&gt;,&lt;reason&gt;,&lt;shot_ms&gt;,&lt;player&gt;,&lt;link&gt;,&lt;round&gt;</code> wrapped in <code>&lt;html&gt;</code> tags, is parsed by the page to show the winner and reaction time.</p>
+<p><strong>ESP8266 firmware</strong> (<a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/ESP8266/lasertag_link/lasertag_link.ino"><code>lasertag_link.ino</code></a>): Board 1’s ESP hosts the <code>LaserTagDuel</code> network and the page at <code>192.168.4.1</code> (same <code>/REQ:</code> protocol as the course firmware); Board 2’s joins it. <code>#LT:</code> lines are forwarded to the other ESP over UDP port 4210, and a 1 s heartbeat tells each MCU whether the link is up.</p>
+</section>
+<section id="pin-assignments" class="level2">
+<h2 class="anchored" data-anchor-id="pin-assignments">Pin Assignments</h2>
+<p>E155 Development Board v4, same on both boards.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>MCU pin</th>
+<th>Direction</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PB0</td>
+<td>in</td>
+<td>FIRE interrupt (EXTI0)</td>
+<td>Jumper wire from FPGA P18</td>
+</tr>
+<tr class="even">
+<td>PA6</td>
+<td>in</td>
+<td>HIT interrupt (EXTI6)</td>
+<td>SW7 switch 4 from FPGA P27</td>
+</tr>
+<tr class="odd">
+<td>PA9 / PA10</td>
+<td>out / in</td>
+<td>USART1 TX / RX to ESP8266</td>
+<td>125,000 baud, crossed over</td>
+</tr>
+<tr class="even">
+<td>PA11</td>
+<td>out</td>
+<td>WiFi ESP click EN</td>
+<td>Held high (it shares the mikroBUS CS position)</td>
+</tr>
+<tr class="odd">
+<td>PA5</td>
+<td>out</td>
+<td>DAC channel 2 audio</td>
+<td>SW7 switch 3 <strong>OFF</strong></td>
+</tr>
+<tr class="even">
+<td>PA7</td>
+<td>in</td>
+<td>SW3: start a round</td>
+<td>Internal pull-up, 30 ms debounce</td>
+</tr>
+<tr class="odd">
+<td>PB6 / PB7</td>
+<td>I/O</td>
+<td>BMI160 SCL / SDA (I2C1, AF4)</td>
+<td>Remove Nucleo solder bridges SB16 and SB18</td>
+</tr>
+<tr class="even">
+<td>PA8 / PA12</td>
+<td>I/O</td>
+<td>LCD SCL / SDA (bit-banged)</td>
+<td>Backpack powered from 5 V</td>
+</tr>
+<tr class="odd">
+<td>PC14 / PC15</td>
+<td>—</td>
+<td>32.768 kHz LSE crystal</td>
+<td>Clock trim</td>
+</tr>
+</tbody>
+</table>
+<p>SW7 settings: switches 1–2 either way, 3 <strong>OFF</strong>, 4 <strong>ON</strong>, 5–8 <strong>OFF</strong>. The full wiring checklist is in <a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Readme%20Files/Board%201%20PINOUT.md"><code>Readme Files/Board 1 PINOUT.md</code></a>.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -246,30 +637,11 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/jgonzs\.github\.io\/Microprocessor-Tag\/");
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -283,70 +655,8 @@ ul.task-list li input[type="checkbox"] {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -360,7 +670,6 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -523,54 +832,44 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -668,9 +967,6 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
