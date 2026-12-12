@@ -1,0 +1,13 @@
+---
+title: "Demo"
+---
+
+It was billed as the showdown of the semester: two of Harvey Mudd's engineering powerhouses, **Professor Mendelson** and **Professor Spencer**, standing back to back with blasters holstered. When the speakers called "DRAW!", both professors fired, and the rounds went back and forth. In the end, **Professor Spencer** walked away with the win, **2–1**.
+
+## Video 1: Round 1
+
+{{< video videos/demo-1.mp4 >}}
+
+## Video 2: Rounds 2 and 3
+
+{{< video videos/demo-2.mp4 >}}

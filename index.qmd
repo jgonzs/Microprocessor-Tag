@@ -13,17 +13,7 @@ All source code is in the [Laser_Tag_Code_PCB GitHub repository](https://github.
 
 ## Demo Video
 
-<!--
-  Add the demo video here when it is ready. Two options:
-
-  1. YouTube (or another site Quarto supports):
-     {{< video https://www.youtube.com/watch?v=VIDEO_ID >}}
-
-  2. Google Drive (share the file as "Anyone with the link", then use the /preview URL):
-     <iframe src="https://drive.google.com/file/d/FILE_ID/preview" width="100%" height="480" allow="autoplay" allowfullscreen></iframe>
-
-  Course naming convention for the Drive upload: <LastName1>_<LastName2>_<VideoName>
--->
+See the [Demo](demo.qmd) page for videos of the system in action.
 
 ## How a Round Works
 
