@@ -116,7 +116,7 @@
     "href": "index.html#demo-video",
     "title": "E155 Final Project",
     "section": "Demo Video",
-    "text": "Demo Video"
+    "text": "Demo Video\nSee the Demo page for videos of the system in action."
   },
   {
     "objectID": "index.html#how-a-round-works",
@@ -166,6 +166,27 @@
     "title": "E155 Final Project",
     "section": "Bill of Materials",
     "text": "Bill of Materials\n\n\n\nTable 1: Bill of materials. The live spreadsheet is here.\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\nPart Number\nQty\nUnit Cost\nTotal\nSource\n\n\n\n\nE155 Development Board (iCE40 UP5K + STM32L432KC)\n—\n2\n$0.00\n$0.00\nAlready owned\n\n\nWiFi ESP click (ESP8266)\n—\n2\n$0.00\n$0.00\nDigital Lab\n\n\n8 Ω speaker\n701715519671\n1\n$9.99\n$9.99\nOrdered\n\n\nAnker USB battery pack\n—\n2\n$0.00\n$0.00\nStockroom\n\n\n940 nm IR LED\nOED-EL-1L1\n10\n$0.00\n$0.00\nStockroom\n\n\nIR receiver module\nTSOP4838\n5\n$0.00\n$0.00\nStockroom\n\n\n16×2 I2C LCD\nLCD1602 + PCF8574\n2\n$0.00\n$0.00\n1 ordered, 1 already owned\n\n\n6-axis IMU\nBMI160\n2\n$0.00\n$0.00\nStockroom\n\n\nVelcro straps\n—\n4\n$0.00\n$0.00\nMakerspace\n\n\n3D-printed housings\n—\n2\n$0.00\n$0.00\nMakerspace\n\n\nLaptop / phone (web page)\n—\n1\n$0.00\n$0.00\nAlready owned\n\n\nTotal\n\n\n\n$9.99"
+  },
+  {
+    "objectID": "demo.html",
+    "href": "demo.html",
+    "title": "Demo",
+    "section": "",
+    "text": "It was billed as the showdown of the semester: two of Harvey Mudd’s engineering powerhouses, Professor Mendelson and Professor Spencer, standing back to back with blasters holstered. When the speakers called “DRAW!”, both professors fired, and the rounds went back and forth. In the end, Professor Spencer walked away with the win, 2–1."
+  },
+  {
+    "objectID": "demo.html#video-1-round-1",
+    "href": "demo.html#video-1-round-1",
+    "title": "Demo",
+    "section": "Video 1: Round 1",
+    "text": "Video 1: Round 1"
+  },
+  {
+    "objectID": "demo.html#video-2-rounds-2-and-3",
+    "href": "demo.html#video-2-rounds-2-and-3",
+    "title": "Demo",
+    "section": "Video 2: Rounds 2 and 3",
+    "text": "Video 2: Rounds 2 and 3"
   },
   {
     "objectID": "acknowledgements.html",
