@@ -153,17 +153,12 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#clocking-and-inputs" id="toc-clocking-and-inputs" class="nav-link" data-scroll-target="#clocking-and-inputs">Clocking and Inputs</a>
-  <ul class="collapse">
-  <li><a href="#trigger-debounce" id="toc-trigger-debounce" class="nav-link" data-scroll-target="#trigger-debounce">Trigger debounce</a></li>
-  </ul></li>
   <li><a href="#ir-encoder" id="toc-ir-encoder" class="nav-link" data-scroll-target="#ir-encoder">IR Encoder</a></li>
   <li><a href="#ir-decoder" id="toc-ir-decoder" class="nav-link" data-scroll-target="#ir-decoder">IR Decoder</a>
   <ul class="collapse">
   <li><a href="#hit-filter-and-hit-interrupt" id="toc-hit-filter-and-hit-interrupt" class="nav-link" data-scroll-target="#hit-filter-and-hit-interrupt">Hit filter and HIT interrupt</a></li>
   </ul></li>
-  <li><a href="#spi-link-hard-ip" id="toc-spi-link-hard-ip" class="nav-link" data-scroll-target="#spi-link-hard-ip">SPI Link (Hard IP)</a></li>
-  <li><a href="#pin-assignments" id="toc-pin-assignments" class="nav-link" data-scroll-target="#pin-assignments">Pin Assignments</a></li>
+  <li><a href="#spi-link-hard-macro" id="toc-spi-link-hard-macro" class="nav-link" data-scroll-target="#spi-link-hard-macro">SPI Link (Hard Macro)</a></li>
   <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification">Verification</a></li>
   </ul>
 </nav>
@@ -192,10 +187,12 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The iCE40 UP5K handles the IR link: it debounces the trigger, generates the 38 kHz carrier, encodes and decodes packets, and decides what counts as a hit. The MCU only sees two signals: a <strong>FIRE</strong> edge when this unit shoots and a <strong>HIT</strong> edge when the other player’s shot lands.</p>
-<p>Both boards run the same HDL except for <code>MY_ID</code> in <code>ir_test_top.sv</code> (<code>4'b1010</code> = Player 1, <code>4'b1100</code> = Player 2).</p>
-<p>Source: <a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/tree/main/Board%201/FPGA"><code>Board 1/FPGA/</code></a></p>
+<p>The FPGA (Upduino) handles the IR link: it debounces the trigger, generates the 38 kHz carrier, encodes and decodes packets, and decides what counts as a hit. It sends the MCU a <strong>FIRE</strong> edge when this unit shoots and a <strong>HIT</strong> edge when the other player’s shot lands. The SPI link to the MCU uses the FPGA’s hard SPI macro.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Module</th>
@@ -204,31 +201,23 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/FPGA/ir_test_top.sv"><code>ir_test_top.sv</code></a></td>
+<td><code>ir_test_top.sv</code></td>
 <td>Top level: oscillator, input synchronizers, trigger debounce, hit filter, interrupt outputs</td>
 </tr>
 <tr class="even">
-<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/FPGA/ir_encoder.sv"><code>ir_encoder.sv</code></a></td>
+<td><code>ir_encoder.sv</code></td>
 <td>Packet FSM and 38 kHz carrier generator</td>
 </tr>
 <tr class="odd">
-<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/FPGA/ir_decoder.sv"><code>ir_decoder.sv</code></a></td>
+<td><code>ir_decoder.sv</code></td>
 <td>Pulse-width measurement and packet-decoding FSM</td>
 </tr>
 <tr class="even">
-<td><a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/blob/main/Board%201/FPGA/mcu_spi.sv"><code>mcu_spi.sv</code></a></td>
-<td>SPI slave built on the iCE40 hard <code>SB_SPI</code> block (written and simulated, not instantiated in the final build)</td>
+<td><code>mcu_spi.sv</code></td>
+<td>SPI slave for the MCU, built on the FPGA’s hard <code>SB_SPI</code> block</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="clocking-and-inputs" class="level2">
-<h2 class="anchored" data-anchor-id="clocking-and-inputs">Clocking and Inputs</h2>
-<p>The internal <code>HSOSC</code> (48 MHz ÷ 2) gives a <strong>24 MHz</strong> clock, so the 0.6 ms base unit is exactly 14,400 cycles. All asynchronous inputs pass through two-flop synchronizers.</p>
-<section id="trigger-debounce" class="level3">
-<h3 class="anchored" data-anchor-id="trigger-debounce">Trigger debounce</h3>
-<p>The debouncer <strong>accepts the first change immediately</strong> (no added delay, even for a quick tap), then ignores the button for 20 ms while it bounces. Each press fires exactly once.</p>
-</section>
 </section>
 <section id="ir-encoder" class="level2">
 <h2 class="anchored" data-anchor-id="ir-encoder">IR Encoder</h2>
@@ -324,100 +313,17 @@ ul.task-list li input[type="checkbox"] {
 <p>Only <strong>the other player’s</strong> packets count: Player 1 reacts to <code>hit_p2</code>, Player 2 to <code>hit_p1</code>. The one-clock pulse is stretched to <strong>1 ms</strong> on <code>hit_int</code> so the MCU catches it reliably.</p>
 </section>
 </section>
-<section id="spi-link-hard-ip" class="level2">
-<h2 class="anchored" data-anchor-id="spi-link-hard-ip">SPI Link (Hard IP)</h2>
-<p><code>mcu_spi.sv</code> is an SPI slave on the iCE40’s hard <code>SB_SPI</code> block (mode 0): byte 0 returns a status byte, and <code>0x01 &lt;ctrl&gt;</code> sets the blaster’s armed bit. It let the MCU arm and disarm the blaster, but on the E155 board the SPI chip-select (PA11) is also the ESP click’s <strong>EN</strong> pin, so every transfer switched the ESP8266 off. The duel only needs FIRE and HIT, so the final build leaves SPI out.</p>
-</section>
-<section id="pin-assignments" class="level2">
-<h2 class="anchored" data-anchor-id="pin-assignments">Pin Assignments</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Signal</th>
-<th>Direction</th>
-<th>FPGA pin</th>
-<th>Connects to</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>fire_n</code></td>
-<td>in</td>
-<td>P34</td>
-<td>SW0 push button (internal pull-up)</td>
-</tr>
-<tr class="even">
-<td><code>reset_n</code></td>
-<td>in</td>
-<td>P43</td>
-<td>SW1 push button (internal pull-up)</td>
-</tr>
-<tr class="odd">
-<td><code>ir_rx_n</code></td>
-<td>in</td>
-<td>P19</td>
-<td>TSOP4838 OUT</td>
-</tr>
-<tr class="even">
-<td><code>ir_tx</code></td>
-<td>out</td>
-<td>P13</td>
-<td>2N3906 base (IR LED driver)</td>
-</tr>
-<tr class="odd">
-<td><code>hit_int</code></td>
-<td>out</td>
-<td>P27</td>
-<td>SW7 switch 4 → MCU PA6 (also lights D4)</td>
-</tr>
-<tr class="even">
-<td><code>fire_int</code></td>
-<td>out</td>
-<td>P18</td>
-<td>jumper wire → MCU PB0</td>
-</tr>
-</tbody>
-</table>
+<section id="spi-link-hard-macro" class="level2">
+<h2 class="anchored" data-anchor-id="spi-link-hard-macro">SPI Link (Hard Macro)</h2>
+<p><code>mcu_spi.sv</code> uses the FPGA’s hard <code>SB_SPI</code> block as an SPI slave (mode 0), with the MCU as master:</p>
+<ul>
+<li><strong>Read:</strong> byte 0 returns a status byte.</li>
+<li><strong>Write:</strong> <code>0x01 &lt;ctrl&gt;</code> sets the blaster’s armed bit, so the MCU can arm and disarm it.</li>
+</ul>
 </section>
 <section id="verification" class="level2">
 <h2 class="anchored" data-anchor-id="verification">Verification</h2>
-<p>Testbenches are in <a href="https://github.com/bphung-01/Laser_Tag_Code_PCB/tree/main/Board%201/FPGA/testbenches"><code>Board 1/FPGA/testbenches/</code></a>. The IR testbenches drive stimulus and print events for checking against the waveforms; the SPI testbench is self-checking.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Testbench</th>
-<th>Stimulus</th>
-<th>What to look for</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>tb_ir_encoder.sv</code></td>
-<td>A Player 1 shot, then a Player 2 shot</td>
-<td>Mark and space lengths, bit order, and the 19.2 ms <code>busy</code> window on <code>ir_tx</code> / <code>busy</code></td>
-</tr>
-<tr class="even">
-<td><code>tb_ir_decoder.sv</code></td>
-<td>Ideal TSOP-style pulse trains for a P1 packet and a P2 packet</td>
-<td><code>hit_p1</code> then <code>hit_p2</code> pulse, with <code>shooter_id</code> printed as <code>1010</code> and <code>1100</code></td>
-</tr>
-<tr class="odd">
-<td><code>tb_ir_test_top.sv</code></td>
-<td>A trigger press, then an opponent’s packet (behavioral <code>HSOSC</code> model)</td>
-<td>One <code>fire_int</code> rising edge and one <code>hit_int</code> pulse, with their times printed</td>
-</tr>
-<tr class="even">
-<td><code>tb_mcu_spi.sv</code></td>
-<td>MCU-side status reads and control writes, against <code>sb_spi_model.sv</code> (a behavioral model of <code>SB_SPI</code>)</td>
-<td>Prints <code>PASS</code>/<code>FAIL</code> for each check and a final summary</td>
-</tr>
-</tbody>
-</table>
+<p>We wrote testbenches for the IR encoder, IR decoder, top-level module and SPI module.</p>
 
 
 </section>

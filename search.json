@@ -4,7 +4,7 @@
     "href": "team.html",
     "title": "Meet the Team",
     "section": "",
-    "text": "Joaquin Gonzalez-Salgado\nJoaquin is an Electrical & Computer Engineering student at Harvey Mudd College (Class of 2028) interested in analog design, PCB layout and bring-up, RF circuits, and embedded systems. He does research in the Analog Circuit Lab on low-noise analog front ends and firmware for USDA instruments, and will be working at Harbringer Motors as a power electronics engineer in the Spring.\nLinkedIn | GitHub | Portfolio\n\n\n\n\n\nBen Phung\nBen is an engineering student at Harvey Mudd College (Class of 2028) from Los Angeles, interested in embedded systems, PCB design, robotics, and prototyping. His work includes PCB design and verification for the MuddSub autonomous underwater vehicle, a pediatric bronchoscopy device project, and an internship at DataPillar.\nGitHub | Portfolio"
+    "text": "Joaquin Gonzalez-Salgado\nJoaquin is an Electrical & Computer Engineering student at Harvey Mudd College (Class of 2028) interested in analog design, PCB layout and bring-up, RF circuits, and embedded systems. He does research in the Analog Circuit Lab on low-noise analog front ends and firmware for USDA instruments, and will be working at Harbinger Motors as a power electronics engineer in the Spring and at MiniMed as a firmware engineer in the Summer.\nLinkedIn | GitHub | Portfolio\n\n\n\n\n\nBen Phung\nBen is an engineering student at Harvey Mudd College (Class of 2028) from Los Angeles, interested in embedded systems, PCB design, robotics, and prototyping. His work includes PCB design and verification for the MuddSub autonomous underwater vehicle, a pediatric bronchoscopy device project, and an internship at DataPillar.\nGitHub | Portfolio"
   },
   {
     "objectID": "references.html",
@@ -28,11 +28,11 @@
     "text": "E155 Development Board\n\nE155 Development Board Schematic\nE155 Breadboard Adapter Schematic\nE155 Development Board BOM"
   },
   {
-    "objectID": "references.html#ice40-documentation",
-    "href": "references.html#ice40-documentation",
+    "objectID": "references.html#upduino-fpga-documentation",
+    "href": "references.html#upduino-fpga-documentation",
     "title": "References",
-    "section": "iCE40 Documentation",
-    "text": "iCE40 Documentation\n\niCE40 UltraPlus Family Data Sheet\niCE40 Oscillator Usage Guide\niCE40 SPRAM Usage Guide\niCE40 Technology Library"
+    "section": "Upduino (FPGA) Documentation",
+    "text": "Upduino (FPGA) Documentation\n\niCE40 UltraPlus Family Data Sheet\niCE40 Oscillator Usage Guide\niCE40 SPRAM Usage Guide\niCE40 Technology Library"
   },
   {
     "objectID": "references.html#stm32-documentation",
@@ -88,14 +88,14 @@
     "href": "index.html",
     "title": "E155 Final Project",
     "section": "",
-    "text": "We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (iCE40 UP5K FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call “DRAW!” together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.\nThe FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.\nAll source code is in the GitHub repository."
+    "text": "We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (Upduino FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call “DRAW!” together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.\nThe FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.\nAll source code is in the GitHub repository."
   },
   {
     "objectID": "index.html#abstract",
     "href": "index.html#abstract",
     "title": "E155 Final Project",
     "section": "",
-    "text": "We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (iCE40 UP5K FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call “DRAW!” together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.\nThe FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.\nAll source code is in the GitHub repository."
+    "text": "We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (Upduino FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call “DRAW!” together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.\nThe FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.\nAll source code is in the GitHub repository."
   },
   {
     "objectID": "index.html#demo-video",
@@ -130,7 +130,7 @@
     "href": "index.html#new-hardware",
     "title": "E155 Final Project",
     "section": "New Hardware",
-    "text": "New Hardware\nThese parts were not covered in the E155 labs:\n\nTSOP4838 IR receiver. Its output goes low during a 38 kHz burst and ignores unmodulated light.\niCE40 hard SPI macro (SB_SPI). The FPGA’s built-in SPI block. We used it as an SPI slave so the MCU could arm the blaster, but left it out of the final build.\n940 nm IR LED with a 2N3906 transistor. The transistor supplies more current than an FPGA pin can, for longer range.\nBMI160 6-axis IMU. Communicates over I2C to detect an early draw.\n1602 LCD. Communicates over I2C to show animations and results.\nDAC + DMA audio with an LM386 amplifier. Plays 8 kHz sounds from flash through an 8 Ω speaker without tying up the CPU."
+    "text": "New Hardware\nThese parts were not covered in the E155 labs:\n\nTSOP4838 IR receiver. Its output goes low during a 38 kHz burst and ignores unmodulated light.\nHard SPI macro (SB_SPI). The FPGA’s built-in SPI block, used as an SPI slave so the MCU can arm the blaster.\n940 nm IR LED with a 2N3906 transistor. The transistor supplies more current than an FPGA pin can, for longer range.\nBMI160 6-axis IMU. Communicates over I2C to detect an early draw.\n1602 LCD. Communicates over I2C to show animations and results.\nDAC + DMA audio with an LM386 amplifier. Plays 8 kHz sounds from flash through an 8 Ω speaker without tying up the CPU."
   },
   {
     "objectID": "index.html#schematic",
@@ -144,14 +144,14 @@
     "href": "index.html#mechanical-design",
     "title": "E155 Final Project",
     "section": "Mechanical Design",
-    "text": "Mechanical Design\nWe designed the vest and blaster in SolidWorks and 3D-printed them. The vest (about 8.0 × 6.5 × 2.75 in) has a base for the development board and battery, and a removable top plate for the LCD and speaker. The open sides leave room for wiring, and slots in the back take Velcro straps. The blaster holds the trigger, IR LED and IMU.\n\n\n\n\n\n\n\n\n\nFigure 5: Full vest assembly (base and top plate).\n\n\n\n\n\n\n\n\n\n\n\nFigure 6: Vest top plate, with cut-outs for the LCD and the speaker mount.\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 7: Vest base without the top plate: board recess (left) and battery pocket (right).\n\n\n\n\n\n\n\n\n\n\n\nFigure 8: Back of the vest, showing the slots for the straps.\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 9: Blaster body."
+    "text": "Mechanical Design\nWe designed the vest and blaster in SolidWorks and 3D-printed them. The vest (about 8.0 × 6.5 × 2.75 in) has a base for the development board and portable charger, and a removable top plate for the LCD and speaker. The open sides leave room for wiring, and slots in the back take Velcro straps. The blaster holds the trigger, IR LED and IMU.\n\n\n\n\n\n\n\n\n\nFigure 5: Full vest assembly (base and top plate).\n\n\n\n\n\n\n\n\n\n\n\nFigure 6: Vest top plate, with cut-outs for the LCD and the speaker mount.\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 7: Vest base without the top plate: board recess (left) and portable charger pocket (right).\n\n\n\n\n\n\n\n\n\n\n\nFigure 8: Back of the vest, showing the slots for the straps.\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 9: Blaster body."
   },
   {
     "objectID": "index.html#bill-of-materials",
     "href": "index.html#bill-of-materials",
     "title": "E155 Final Project",
     "section": "Bill of Materials",
-    "text": "Bill of Materials\n\n\n\nTable 1: Bill of materials. The live spreadsheet is here.\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\nPart Number\nQty\nUnit Cost\nTotal\nSource\n\n\n\n\nE155 Development Board (iCE40 UP5K + STM32L432KC)\n—\n2\n$0.00\n$0.00\nAlready owned\n\n\nWiFi ESP click (ESP8266)\n—\n2\n$0.00\n$0.00\nDigital Lab\n\n\n8 Ω speaker\n701715519671\n1\n$9.99\n$9.99\nOrdered\n\n\nAnker USB battery pack\n—\n2\n$0.00\n$0.00\nStockroom\n\n\n940 nm IR LED\nOED-EL-1L1\n10\n$0.00\n$0.00\nStockroom\n\n\nIR receiver module\nTSOP4838\n5\n$0.00\n$0.00\nStockroom\n\n\n1602 I2C LCD\nLCD1602\n2\n$0.00\n$0.00\n1 ordered, 1 already owned\n\n\n6-axis IMU\nBMI160\n2\n$0.00\n$0.00\nStockroom\n\n\nVelcro straps\n—\n4\n$0.00\n$0.00\nMakerspace\n\n\n3D-printed housings\n—\n2\n$0.00\n$0.00\nMakerspace\n\n\nLaptop / phone (web page)\n—\n1\n$0.00\n$0.00\nAlready owned\n\n\nTotal\n\n\n\n$9.99"
+    "text": "Bill of Materials\n\n\n\nTable 1: Bill of materials. The live spreadsheet is here.\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\nPart Number\nQty\nUnit Cost\nTotal\nSource\n\n\n\n\nE155 Development Board (Upduino + STM32L432KC)\n—\n2\n$0.00\n$0.00\nAlready owned\n\n\nWiFi ESP click (ESP8266)\n—\n2\n$0.00\n$0.00\nDigital Lab\n\n\n8 Ω speaker\n701715519671\n1\n$9.99\n$9.99\nOrdered\n\n\nAnker portable charger\n—\n2\n$0.00\n$0.00\nStockroom\n\n\n940 nm IR LED\nOED-EL-1L1\n10\n$0.00\n$0.00\nStockroom\n\n\nIR receiver module\nTSOP4838\n5\n$0.00\n$0.00\nStockroom\n\n\n1602 I2C LCD\nLCD1602\n2\n$0.00\n$0.00\n1 ordered, 1 already owned\n\n\n6-axis IMU\nBMI160\n2\n$0.00\n$0.00\nStockroom\n\n\nVelcro straps\n—\n4\n$0.00\n$0.00\nMakerspace\n\n\n3D-printed housings\n—\n2\n$0.00\n$0.00\nMakerspace\n\n\nLaptop / phone (web page)\n—\n1\n$0.00\n$0.00\nAlready owned\n\n\nTotal\n\n\n\n$9.99"
   },
   {
     "objectID": "demo.html",
@@ -179,28 +179,21 @@
     "href": "acknowledgements.html",
     "title": "Acknowledgements",
     "section": "",
-    "text": "We would like to thank the people who helped make this project possible:\n\nProfessor Spencer and Professor Brake, for their guidance, feedback and help debugging throughout the project.\nJacob Staimpel in the Engineering Stockroom, for helping us find and source the components we needed.\nThe HMC Makerspace, for the straps and 3D printing used in the vest units and blasters.\nOur E155 classmates, for their feedback on our proposal and design along the way."
+    "text": "We would like to thank the people who helped make this project possible:\n\nProf. Spencer and Prof. Brake, for their guidance, feedback and help debugging throughout the project.\nJacob in the Engineering Stockroom, for helping us find and source the components we needed.\nThe HMC Makerspace, for the straps and 3D printing used in the vest units and blasters.\nOur E155 classmates, for their feedback on our proposal and design along the way."
   },
   {
     "objectID": "fpga.html",
     "href": "fpga.html",
     "title": "FPGA Design",
     "section": "",
-    "text": "The iCE40 UP5K handles the IR link: it debounces the trigger, generates the 38 kHz carrier, encodes and decodes packets, and decides what counts as a hit. The MCU only sees two signals: a FIRE edge when this unit shoots and a HIT edge when the other player’s shot lands.\nBoth boards run the same HDL except for MY_ID in ir_test_top.sv (4'b1010 = Player 1, 4'b1100 = Player 2).\nSource: Board 1/FPGA/\n\n\n\nModule\nPurpose\n\n\n\n\nir_test_top.sv\nTop level: oscillator, input synchronizers, trigger debounce, hit filter, interrupt outputs\n\n\nir_encoder.sv\nPacket FSM and 38 kHz carrier generator\n\n\nir_decoder.sv\nPulse-width measurement and packet-decoding FSM\n\n\nmcu_spi.sv\nSPI slave built on the iCE40 hard SB_SPI block (written and simulated, not instantiated in the final build)"
+    "text": "The FPGA (Upduino) handles the IR link: it debounces the trigger, generates the 38 kHz carrier, encodes and decodes packets, and decides what counts as a hit. It sends the MCU a FIRE edge when this unit shoots and a HIT edge when the other player’s shot lands. The SPI link to the MCU uses the FPGA’s hard SPI macro.\n\n\n\n\n\n\n\nModule\nPurpose\n\n\n\n\nir_test_top.sv\nTop level: oscillator, input synchronizers, trigger debounce, hit filter, interrupt outputs\n\n\nir_encoder.sv\nPacket FSM and 38 kHz carrier generator\n\n\nir_decoder.sv\nPulse-width measurement and packet-decoding FSM\n\n\nmcu_spi.sv\nSPI slave for the MCU, built on the FPGA’s hard SB_SPI block"
   },
   {
     "objectID": "fpga.html#overview",
     "href": "fpga.html#overview",
     "title": "FPGA Design",
     "section": "",
-    "text": "The iCE40 UP5K handles the IR link: it debounces the trigger, generates the 38 kHz carrier, encodes and decodes packets, and decides what counts as a hit. The MCU only sees two signals: a FIRE edge when this unit shoots and a HIT edge when the other player’s shot lands.\nBoth boards run the same HDL except for MY_ID in ir_test_top.sv (4'b1010 = Player 1, 4'b1100 = Player 2).\nSource: Board 1/FPGA/\n\n\n\nModule\nPurpose\n\n\n\n\nir_test_top.sv\nTop level: oscillator, input synchronizers, trigger debounce, hit filter, interrupt outputs\n\n\nir_encoder.sv\nPacket FSM and 38 kHz carrier generator\n\n\nir_decoder.sv\nPulse-width measurement and packet-decoding FSM\n\n\nmcu_spi.sv\nSPI slave built on the iCE40 hard SB_SPI block (written and simulated, not instantiated in the final build)"
-  },
-  {
-    "objectID": "fpga.html#clocking-and-inputs",
-    "href": "fpga.html#clocking-and-inputs",
-    "title": "FPGA Design",
-    "section": "Clocking and Inputs",
-    "text": "Clocking and Inputs\nThe internal HSOSC (48 MHz ÷ 2) gives a 24 MHz clock, so the 0.6 ms base unit is exactly 14,400 cycles. All asynchronous inputs pass through two-flop synchronizers.\n\nTrigger debounce\nThe debouncer accepts the first change immediately (no added delay, even for a quick tap), then ignores the button for 20 ms while it bounces. Each press fires exactly once."
+    "text": "The FPGA (Upduino) handles the IR link: it debounces the trigger, generates the 38 kHz carrier, encodes and decodes packets, and decides what counts as a hit. It sends the MCU a FIRE edge when this unit shoots and a HIT edge when the other player’s shot lands. The SPI link to the MCU uses the FPGA’s hard SPI macro.\n\n\n\n\n\n\n\nModule\nPurpose\n\n\n\n\nir_test_top.sv\nTop level: oscillator, input synchronizers, trigger debounce, hit filter, interrupt outputs\n\n\nir_encoder.sv\nPacket FSM and 38 kHz carrier generator\n\n\nir_decoder.sv\nPulse-width measurement and packet-decoding FSM\n\n\nmcu_spi.sv\nSPI slave for the MCU, built on the FPGA’s hard SB_SPI block"
   },
   {
     "objectID": "fpga.html#ir-encoder",
@@ -217,39 +210,32 @@
     "text": "IR Decoder\nThe decoder detects edges on the synchronized TSOP4838 output. A saturating counter resets on every edge, so at the end of a burst it holds that burst’s length, which comparators sort into a bin:\n\n\n\n\n\n\n\n\n\nConstant\nCycles\nTime\nMeaning\n\n\n\n\nMIN_BIT\n7,200\n0.3 ms\nshorter is noise\n\n\nZERO_ONE\n21,600\n0.9 ms\n0 / 1 boundary\n\n\nONE_HDR\n36,000\n1.5 ms\n1 / header boundary\n\n\nMAX_HDR\n50,400\n2.1 ms\nlonger is noise\n\n\nTIMEOUT\n28,800\n1.2 ms\nno carrier this long mid-packet → abort\n\n\n\nOn the 8th bit, if the low nibble is the complement of the high nibble and the ID is 1010 or 1100, it pulses hit_p1 or hit_p2 for one clock.\n\nHit filter and HIT interrupt\nOnly the other player’s packets count: Player 1 reacts to hit_p2, Player 2 to hit_p1. The one-clock pulse is stretched to 1 ms on hit_int so the MCU catches it reliably."
   },
   {
-    "objectID": "fpga.html#spi-link-hard-ip",
-    "href": "fpga.html#spi-link-hard-ip",
+    "objectID": "fpga.html#spi-link-hard-macro",
+    "href": "fpga.html#spi-link-hard-macro",
     "title": "FPGA Design",
-    "section": "SPI Link (Hard IP)",
-    "text": "SPI Link (Hard IP)\nmcu_spi.sv is an SPI slave on the iCE40’s hard SB_SPI block (mode 0): byte 0 returns a status byte, and 0x01 &lt;ctrl&gt; sets the blaster’s armed bit. It let the MCU arm and disarm the blaster, but on the E155 board the SPI chip-select (PA11) is also the ESP click’s EN pin, so every transfer switched the ESP8266 off. The duel only needs FIRE and HIT, so the final build leaves SPI out."
-  },
-  {
-    "objectID": "fpga.html#pin-assignments",
-    "href": "fpga.html#pin-assignments",
-    "title": "FPGA Design",
-    "section": "Pin Assignments",
-    "text": "Pin Assignments\n\n\n\nSignal\nDirection\nFPGA pin\nConnects to\n\n\n\n\nfire_n\nin\nP34\nSW0 push button (internal pull-up)\n\n\nreset_n\nin\nP43\nSW1 push button (internal pull-up)\n\n\nir_rx_n\nin\nP19\nTSOP4838 OUT\n\n\nir_tx\nout\nP13\n2N3906 base (IR LED driver)\n\n\nhit_int\nout\nP27\nSW7 switch 4 → MCU PA6 (also lights D4)\n\n\nfire_int\nout\nP18\njumper wire → MCU PB0"
+    "section": "SPI Link (Hard Macro)",
+    "text": "SPI Link (Hard Macro)\nmcu_spi.sv uses the FPGA’s hard SB_SPI block as an SPI slave (mode 0), with the MCU as master:\n\nRead: byte 0 returns a status byte.\nWrite: 0x01 &lt;ctrl&gt; sets the blaster’s armed bit, so the MCU can arm and disarm it."
   },
   {
     "objectID": "fpga.html#verification",
     "href": "fpga.html#verification",
     "title": "FPGA Design",
     "section": "Verification",
-    "text": "Verification\nTestbenches are in Board 1/FPGA/testbenches/. The IR testbenches drive stimulus and print events for checking against the waveforms; the SPI testbench is self-checking.\n\n\n\n\n\n\n\n\nTestbench\nStimulus\nWhat to look for\n\n\n\n\ntb_ir_encoder.sv\nA Player 1 shot, then a Player 2 shot\nMark and space lengths, bit order, and the 19.2 ms busy window on ir_tx / busy\n\n\ntb_ir_decoder.sv\nIdeal TSOP-style pulse trains for a P1 packet and a P2 packet\nhit_p1 then hit_p2 pulse, with shooter_id printed as 1010 and 1100\n\n\ntb_ir_test_top.sv\nA trigger press, then an opponent’s packet (behavioral HSOSC model)\nOne fire_int rising edge and one hit_int pulse, with their times printed\n\n\ntb_mcu_spi.sv\nMCU-side status reads and control writes, against sb_spi_model.sv (a behavioral model of SB_SPI)\nPrints PASS/FAIL for each check and a final summary"
+    "text": "Verification\nWe wrote testbenches for the IR encoder, IR decoder, top-level module and SPI module."
   },
   {
     "objectID": "mcu.html",
     "href": "mcu.html",
     "title": "MCU Design",
     "section": "",
-    "text": "The STM32L432KC runs the game: it reacts to FIRE and HIT, sequences each round, plays sounds, drives the LCD, reads the IMU and messages the other board through the ESP8266. It is bare-metal C (SEGGER Embedded Studio) built on the E155 course drivers. Both boards run the same code except #define PLAYER in duel.c, which must match the FPGA’s MY_ID.\nSource: Board 1/MCU/\n\n\n\nFile\nPurpose\n\n\n\n\nmain.c\nClock, SysTick and peripheral setup, then the main loop\n\n\nduel.c\nDuel state machine, board-to-board protocol, sound queue\n\n\nfpga.c\nEXTI interrupts for FIRE (PB0) and HIT (PA6)\n\n\naudio.c\nDAC + TIM6 + DMA sound playback\n\n\nimu.c\nBMI160 over hardware I2C1: swing and barrel elevation\n\n\nlcd.c, lcd_ui.c\n1602 LCD driver over I2C, and the screens and animations\n\n\nweb.c\nParses lines from the ESP8266: web requests and #LT: link messages\n\n\nSTM32L432KC_RCC.c\n80 MHz PLL from the MSI, with the MSI locked to the 32.768 kHz crystal\n\n\ntools/wav_to_c.py\nConverts WAV files into 8 kHz, 8-bit C arrays"
+    "text": "The STM32L432KC runs the game: it reacts to FIRE and HIT, sequences each round, plays sounds, drives the LCD, reads the IMU and messages the other board through the ESP8266. It is bare-metal C (SEGGER Embedded Studio) built on the E155 course drivers. Both boards run the same code except #define PLAYER in duel.c, which must match the FPGA’s MY_ID.\nSource: Board 1/MCU/\n\n\n\n\n\n\n\nFile\nPurpose\n\n\n\n\nmain.c\nClock, SysTick and peripheral setup, then the main loop\n\n\nduel.c\nDuel state machine, board-to-board protocol, sound queue\n\n\nfpga.c\nEXTI interrupts for FIRE (PB0) and HIT (PA6)\n\n\naudio.c\nDAC + TIM6 + DMA sound playback\n\n\nimu.c\nBMI160 over hardware I2C1: swing and barrel elevation\n\n\nlcd.c, lcd_ui.c\n1602 LCD driver over I2C, and the screens and animations\n\n\nweb.c\nParses lines from the ESP8266: web requests and #LT: link messages\n\n\nSTM32L432KC_RCC.c\n80 MHz PLL from the MSI, with the MSI locked to the 32.768 kHz crystal\n\n\ntools/wav_to_c.py\nConverts WAV files into 8 kHz, 8-bit C arrays"
   },
   {
     "objectID": "mcu.html#overview",
     "href": "mcu.html#overview",
     "title": "MCU Design",
     "section": "",
-    "text": "The STM32L432KC runs the game: it reacts to FIRE and HIT, sequences each round, plays sounds, drives the LCD, reads the IMU and messages the other board through the ESP8266. It is bare-metal C (SEGGER Embedded Studio) built on the E155 course drivers. Both boards run the same code except #define PLAYER in duel.c, which must match the FPGA’s MY_ID.\nSource: Board 1/MCU/\n\n\n\nFile\nPurpose\n\n\n\n\nmain.c\nClock, SysTick and peripheral setup, then the main loop\n\n\nduel.c\nDuel state machine, board-to-board protocol, sound queue\n\n\nfpga.c\nEXTI interrupts for FIRE (PB0) and HIT (PA6)\n\n\naudio.c\nDAC + TIM6 + DMA sound playback\n\n\nimu.c\nBMI160 over hardware I2C1: swing and barrel elevation\n\n\nlcd.c, lcd_ui.c\n1602 LCD driver over I2C, and the screens and animations\n\n\nweb.c\nParses lines from the ESP8266: web requests and #LT: link messages\n\n\nSTM32L432KC_RCC.c\n80 MHz PLL from the MSI, with the MSI locked to the 32.768 kHz crystal\n\n\ntools/wav_to_c.py\nConverts WAV files into 8 kHz, 8-bit C arrays"
+    "text": "The STM32L432KC runs the game: it reacts to FIRE and HIT, sequences each round, plays sounds, drives the LCD, reads the IMU and messages the other board through the ESP8266. It is bare-metal C (SEGGER Embedded Studio) built on the E155 course drivers. Both boards run the same code except #define PLAYER in duel.c, which must match the FPGA’s MY_ID.\nSource: Board 1/MCU/\n\n\n\n\n\n\n\nFile\nPurpose\n\n\n\n\nmain.c\nClock, SysTick and peripheral setup, then the main loop\n\n\nduel.c\nDuel state machine, board-to-board protocol, sound queue\n\n\nfpga.c\nEXTI interrupts for FIRE (PB0) and HIT (PA6)\n\n\naudio.c\nDAC + TIM6 + DMA sound playback\n\n\nimu.c\nBMI160 over hardware I2C1: swing and barrel elevation\n\n\nlcd.c, lcd_ui.c\n1602 LCD driver over I2C, and the screens and animations\n\n\nweb.c\nParses lines from the ESP8266: web requests and #LT: link messages\n\n\nSTM32L432KC_RCC.c\n80 MHz PLL from the MSI, with the MSI locked to the 32.768 kHz crystal\n\n\ntools/wav_to_c.py\nConverts WAV files into 8 kHz, 8-bit C arrays"
   },
   {
     "objectID": "mcu.html#software-architecture",
@@ -305,35 +291,35 @@
     "href": "proposal.html",
     "title": "Project Proposal",
     "section": "",
-    "text": "We will build a two-player infrared laser tag system in which each player carries a blaster and a wearable target, both driven by one E155 development board. Pulling the trigger fires a coded IR packet; when another player’s receivers decode it, their unit registers a hit, flashes its LEDs, plays a sound effect, and reports the hit over Wi-Fi to a laptop scoreboard.\n\n\n\nEach player unit contains the following:\n\nBlaster: a 940 nm IR LED behind a focusing lens, driven at a 38 kHz carrier, plus a push-button trigger.\nTarget: two IR receivers in the baseline (front and back), expandable to six (chest, back, both shoulders) so hits can be scored by body segment.\nFeedback: indicator LEDs showing a hit, a speaker for hit as well as win/lose sound effects.\nConnectivity: an ESP8266 that streams hit events to a laptop running a polling scoreboard web page.\nEnclosure: a 3D-printed housing and straps, powered by a portable battery so players can move freely."
+    "text": "We will build a two-player infrared “cowboy duel”. Each player has a blaster and a vest, both run by one E155 development board. After a random wait, both units call “DRAW!”. The first player to hit the other wins.\n\n\n\n\nBlaster: a trigger button, a 940 nm IR LED and an IMU.\nTarget: a TSOP4838 IR receiver on the vest.\nFeedback: a 1602 LCD for animations and results, and a speaker for sounds.\nWi-Fi: an ESP8266 that links the two units and hosts the game page.\nHousing: 3D-printed, with Velcro straps.\nPower: a portable charger."
   },
   {
     "objectID": "proposal.html#project-description",
     "href": "proposal.html#project-description",
     "title": "Project Proposal",
     "section": "",
-    "text": "We will build a two-player infrared laser tag system in which each player carries a blaster and a wearable target, both driven by one E155 development board. Pulling the trigger fires a coded IR packet; when another player’s receivers decode it, their unit registers a hit, flashes its LEDs, plays a sound effect, and reports the hit over Wi-Fi to a laptop scoreboard.\n\n\n\nEach player unit contains the following:\n\nBlaster: a 940 nm IR LED behind a focusing lens, driven at a 38 kHz carrier, plus a push-button trigger.\nTarget: two IR receivers in the baseline (front and back), expandable to six (chest, back, both shoulders) so hits can be scored by body segment.\nFeedback: indicator LEDs showing a hit, a speaker for hit as well as win/lose sound effects.\nConnectivity: an ESP8266 that streams hit events to a laptop running a polling scoreboard web page.\nEnclosure: a 3D-printed housing and straps, powered by a portable battery so players can move freely."
+    "text": "We will build a two-player infrared “cowboy duel”. Each player has a blaster and a vest, both run by one E155 development board. After a random wait, both units call “DRAW!”. The first player to hit the other wins.\n\n\n\n\nBlaster: a trigger button, a 940 nm IR LED and an IMU.\nTarget: a TSOP4838 IR receiver on the vest.\nFeedback: a 1602 LCD for animations and results, and a speaker for sounds.\nWi-Fi: an ESP8266 that links the two units and hosts the game page.\nHousing: 3D-printed, with Velcro straps.\nPower: a portable charger."
   },
   {
     "objectID": "proposal.html#fpga-design-details",
     "href": "proposal.html#fpga-design-details",
     "title": "Project Proposal",
     "section": "FPGA Design Details",
-    "text": "FPGA Design Details\nThe FPGA handles everything that needs precise timing:\n\nIR transmitter: divides the 48 MHz internal oscillator down to a 38 kHz carrier. When the MCU sends a fire command over SPI, a packet encoder FSM gates the carrier into marks and spaces and drives the IR LED through a transistor.\nIR receiver decoder: each receiver output passes through a two-flop synchronizer into a pulse-width FSM. The FSM detects the start burst, decodes the bits, and checks that the second half of the packet is the inverse of the first. A valid packet is latched together with the index of the receiver that caught it, and an interrupt line to the MCU is raised.\nLED pattern engine: hit/win/lose animations are stored in single-port RAM (SPRAM) and played back at a fixed frame rate. The MCU picks the pattern over SPI. (SPRAM is not used in any lab.)"
+    "text": "FPGA Design Details\nThe FPGA (Upduino) handles the IR timing:\n\nIR transmitter: encodes the player’s ID and sends it on a 38 kHz carrier when the trigger is pulled.\nIR receiver: decodes packets and rejects errors and the player’s own shots.\nInterrupts: tell the MCU when a shot is fired or a hit lands.\nSPI: uses the FPGA’s hard SPI macro to communicate with the MCU, which arms the blaster."
   },
   {
     "objectID": "proposal.html#mcu-design-details",
     "href": "proposal.html#mcu-design-details",
     "title": "Project Proposal",
     "section": "MCU Design Details",
-    "text": "MCU Design Details\nThe MCU runs the game logic, audio, and communication:\n\nTrigger: the push button is a GPIO input with an external interrupt (EXTI), debounced with a timer. A cooldown limits the fire rate.\nSPI master to FPGA: sends fire and pattern commands. On the FPGA’s interrupt line, the MCU reads the hit packet and the receiver index and ignores its own player ID. Damage depends on which receiver was hit (for example, more for chest or back than for a shoulder) and is subtracted from health.\nAudio: a basic timer (TIM6) triggers the on-chip digital-to-analog converter (DAC) through DMA at 16 kHz, playing 8-bit sound samples stored in flash. The output goes through an LM386 amplifier to the speaker. (The DAC is not used in any lab.)\nWi-Fi: UART at 115200 baud to the ESP8266. Hit events go out to the scoreboard. When one player’s health reaches zero, the scoreboard sends a game-over message back so the other unit plays its win sound."
+    "text": "MCU Design Details\nThe MCU runs the game:\n\nGame logic: times each round and decides the result.\nSPI: acts as the master and communicates with the FPGA.\nLCD: shows animations, results and reaction time over I2C.\nAudio: plays 8 kHz sounds from flash using the DAC and DMA, through an LM386 amplifier.\nIMU: reads a BMI160 over I2C to catch an early draw.\nWi-Fi: talks to the ESP8266 over UART."
   },
   {
     "objectID": "proposal.html#performance-parameters",
     "href": "proposal.html#performance-parameters",
     "title": "Project Proposal",
     "section": "Performance Parameters",
-    "text": "Performance Parameters\nIR packet: 8 bits: a 4-bit shooter ID followed by its bitwise inverse as an error check. Damage is not sent; the target works it out from which receiver was hit. The timing is modeled on Sony’s SIRC remote protocol, with a base time unit of T = 600 µs:\n\nStart burst: 2.4 ms mark, then a 0.6 ms space.\nA 0 bit is a 0.6 ms mark and a 1 bit is a 1.2 ms mark; each is followed by a 0.6 ms space.\nA worst-case packet takes 2.4 + 0.6 + 8 × 1.8 = 17.4 ms.\nThe shortest mark is 0.6 ms ≈ 23 carrier cycles, above the roughly 10-cycle minimum burst that 38 kHz receivers require.\n\n\n\n\n\n\n\n\n\nParameter\nCalculation\nValue\n\n\n\n\nCarrier divider\n48 MHz / 38 kHz\n1263 (38.005 kHz, 0.01% error)\n\n\nMax fire rate\n250 ms cooldown ≫ 17.4 ms packet\n4 shots/s\n\n\nAudio timer reload\n80 MHz / 16 kHz\n5000\n\n\nAudio storage\n16 kHz × 1 B × 1 s × 3 effects\n48 KB of 256 KB flash\n\n\nUART hit message\n32 B × 10 bits / 115200 baud\n2.8 ms\n\n\nLED animation\n8 LEDs × 50 frames/s × 2 s\n100 B of 128 KB SPRAM\n\n\nBattery life\n~200 mA (board + ESP8266) from 5000 mAh pack\n~25 h\n\n\n\nRiskiest element: IR range and decoding reliability under ambient light, where sunlight and fluorescent lighting can cause false or missed hits. We will bench-test the transmit/receive chain at several distances first, before building the rest of the system."
+    "text": "Performance Parameters\nEach IR packet has 8 bits: a 4-bit player ID, then its inverse as an error check.\n\n\n\nElement\nCarrier on\nCarrier off\n\n\n\n\nHeader\n1.8 ms\n0.6 ms\n\n\nBit 1\n1.2 ms\n0.6 ms\n\n\nBit 0\n0.6 ms\n0.6 ms\n\n\n\n\n\n\nParameter\nCalculation\nValue\n\n\n\n\nCarrier frequency\n24 MHz / 632\n37.97 kHz\n\n\nPacket length\n2.4 + 4 × 1.8 + 4 × 1.2 ms\n14.4 ms\n\n\nMinimum time between shots\n14.4 ms + 4.8 ms gap\n19.2 ms\n\n\nAudio timer period\n80 MHz / 8 kHz\n10,000 cycles\n\n\nAudio storage\n8 kHz × 1 B × ~10 s\n~80 KB of 256 KB flash\n\n\nUART message\n32 B × 10 bits / 125,000 baud\n2.6 ms\n\n\nPortable charger life\n5000 mAh / ~200 mA\n~25 h\n\n\n\nRiskiest element: IR range and reliability under room lighting. We will test the IR link first."
   },
   {
     "objectID": "proposal.html#system-diagram",
@@ -361,7 +347,7 @@
     "href": "proposal.html#project-specifications",
     "title": "Project Proposal",
     "section": "Project Specifications",
-    "text": "Project Specifications\n\nA shot registers as a hit at 5 m or more indoors and is never mistaken for the shooter’s own shot.\nThe hit is shown on the LEDs and with a sound within 100 ms of the receiver decoding it.\nThe scoreboard updates within 1 s of a hit and shows which body segment was hit.\nThe win/lose sound and LED pattern play when a player’s health reaches zero.\nEach unit runs at least 1 hour on battery while untethered.\n\nProject Proposal Specs"
+    "text": "Project Specifications\n\nA hit registers from at least 3 feet indoors.\nA player’s own shots and stray IR are ignored.\nBoth units play “DRAW!” together after a random 2–5 s wait.\nFiring before “DRAW!” loses the round.\nEach hit plays a sound and an LCD animation.\nThe LCD shows the winner and the reaction time.\nA round can be started from a web page, which shows who won and why.\n\nSee the full list in Project Proposal Specs."
   },
   {
     "objectID": "results.html",

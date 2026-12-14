@@ -189,7 +189,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="abstract" class="level2">
 <h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
-<p>We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (iCE40 UP5K FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call <strong>“DRAW!”</strong> together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.</p>
+<p>We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (Upduino FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call <strong>“DRAW!”</strong> together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.</p>
 <p>The FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.</p>
 <p>All source code is in the <a href="https://github.com/bphung-01/Laser_Tag_Code_PCB">GitHub repository</a>.</p>
 </section>
@@ -312,7 +312,7 @@ Figure&nbsp;3: Oscilloscope trace of the TSOP4838 output for a Player 1 packet.
 <p>These parts were not covered in the E155 labs:</p>
 <ul>
 <li><strong>TSOP4838 IR receiver.</strong> Its output goes low during a 38 kHz burst and ignores unmodulated light.</li>
-<li><strong>iCE40 hard SPI macro (SB_SPI).</strong> The FPGA’s built-in SPI block. We used it as an SPI slave so the MCU could arm the blaster, but left it out of the final build.</li>
+<li><strong>Hard SPI macro (SB_SPI).</strong> The FPGA’s built-in SPI block, used as an SPI slave so the MCU can arm the blaster.</li>
 <li><strong>940 nm IR LED with a 2N3906 transistor.</strong> The transistor supplies more current than an FPGA pin can, for longer range.</li>
 <li><strong>BMI160 6-axis IMU.</strong> Communicates over I2C to detect an early draw.</li>
 <li><strong>1602 LCD.</strong> Communicates over I2C to show animations and results.</li>
@@ -334,7 +334,7 @@ Figure&nbsp;4: Schematic of one player unit on the E155 development board.
 </section>
 <section id="mechanical-design" class="level2">
 <h2 class="anchored" data-anchor-id="mechanical-design">Mechanical Design</h2>
-<p>We designed the vest and blaster in SolidWorks and 3D-printed them. The vest (about 8.0 × 6.5 × 2.75 in) has a base for the development board and battery, and a removable top plate for the LCD and speaker. The open sides leave room for wiring, and slots in the back take Velcro straps. The blaster holds the trigger, IR LED and IMU.</p>
+<p>We designed the vest and blaster in SolidWorks and 3D-printed them. The vest (about 8.0 × 6.5 × 2.75 in) has a base for the development board and portable charger, and a removable top plate for the LCD and speaker. The open sides leave room for wiring, and slots in the back take Velcro straps. The blaster holds the trigger, IR LED and IMU.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -370,7 +370,7 @@ Figure&nbsp;6: Vest top plate, with cut-outs for the LCD and the speaker mount.
 <img src="images/cad-vest-base.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cad-base-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Vest base without the top plate: board recess (left) and battery pocket (right).
+Figure&nbsp;7: Vest base without the top plate: board recess (left) and portable charger pocket (right).
 </figcaption>
 </figure>
 </div>
@@ -429,7 +429,7 @@ Table&nbsp;1: Bill of materials. The live spreadsheet is <a href="https://docs.g
 </thead>
 <tbody>
 <tr class="odd">
-<td>E155 Development Board (iCE40 UP5K + STM32L432KC)</td>
+<td>E155 Development Board (Upduino + STM32L432KC)</td>
 <td>—</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">$0.00</td>
@@ -453,7 +453,7 @@ Table&nbsp;1: Bill of materials. The live spreadsheet is <a href="https://docs.g
 <td>Ordered</td>
 </tr>
 <tr class="even">
-<td>Anker USB battery pack</td>
+<td>Anker portable charger</td>
 <td>—</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">$0.00</td>

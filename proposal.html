@@ -193,54 +193,72 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="project-description">Project Description</h2>
 <section id="overview" class="level3">
 <h3 class="anchored" data-anchor-id="overview">Overview</h3>
-<p>We will build a two-player infrared laser tag system in which each player carries a blaster and a wearable target, both driven by one E155 development board. Pulling the trigger fires a coded IR packet; when another player’s receivers decode it, their unit registers a hit, flashes its LEDs, plays a sound effect, and reports the hit over Wi-Fi to a laptop scoreboard.</p>
+<p>We will build a two-player infrared “cowboy duel”. Each player has a blaster and a vest, both run by one E155 development board. After a random wait, both units call “DRAW!”. The first player to hit the other wins.</p>
 </section>
 <section id="player-unit" class="level3">
 <h3 class="anchored" data-anchor-id="player-unit">Player Unit</h3>
-<p>Each player unit contains the following:</p>
 <ul>
-<li><strong>Blaster:</strong> a 940 nm IR LED behind a focusing lens, driven at a 38 kHz carrier, plus a push-button trigger.</li>
-<li><strong>Target:</strong> two IR receivers in the baseline (front and back), expandable to six (chest, back, both shoulders) so hits can be scored by body segment.</li>
-<li><strong>Feedback:</strong> indicator LEDs showing a hit, a speaker for hit as well as win/lose sound effects.</li>
-<li><strong>Connectivity:</strong> an ESP8266 that streams hit events to a laptop running a polling scoreboard web page.</li>
-<li><strong>Enclosure:</strong> a 3D-printed housing and straps, powered by a portable battery so players can move freely.</li>
+<li><strong>Blaster:</strong> a trigger button, a 940 nm IR LED and an IMU.</li>
+<li><strong>Target:</strong> a TSOP4838 IR receiver on the vest.</li>
+<li><strong>Feedback:</strong> a 1602 LCD for animations and results, and a speaker for sounds.</li>
+<li><strong>Wi-Fi:</strong> an ESP8266 that links the two units and hosts the game page.</li>
+<li><strong>Housing:</strong> 3D-printed, with Velcro straps.</li>
+<li><strong>Power:</strong> a portable charger.</li>
 </ul>
 </section>
 </section>
 <section id="fpga-design-details" class="level2">
 <h2 class="anchored" data-anchor-id="fpga-design-details">FPGA Design Details</h2>
-<p>The FPGA handles everything that needs precise timing:</p>
+<p>The FPGA (Upduino) handles the IR timing:</p>
 <ul>
-<li><strong>IR transmitter:</strong> divides the 48 MHz internal oscillator down to a 38 kHz carrier. When the MCU sends a fire command over SPI, a packet encoder FSM gates the carrier into marks and spaces and drives the IR LED through a transistor.</li>
-<li><strong>IR receiver decoder:</strong> each receiver output passes through a two-flop synchronizer into a pulse-width FSM. The FSM detects the start burst, decodes the bits, and checks that the second half of the packet is the inverse of the first. A valid packet is latched together with the index of the receiver that caught it, and an interrupt line to the MCU is raised.</li>
-<li><strong>LED pattern engine:</strong> hit/win/lose animations are stored in single-port RAM (SPRAM) and played back at a fixed frame rate. The MCU picks the pattern over SPI. (SPRAM is not used in any lab.)</li>
+<li><strong>IR transmitter:</strong> encodes the player’s ID and sends it on a 38 kHz carrier when the trigger is pulled.</li>
+<li><strong>IR receiver:</strong> decodes packets and rejects errors and the player’s own shots.</li>
+<li><strong>Interrupts:</strong> tell the MCU when a shot is fired or a hit lands.</li>
+<li><strong>SPI:</strong> uses the FPGA’s hard SPI macro to communicate with the MCU, which arms the blaster.</li>
 </ul>
 </section>
 <section id="mcu-design-details" class="level2">
 <h2 class="anchored" data-anchor-id="mcu-design-details">MCU Design Details</h2>
-<p>The MCU runs the game logic, audio, and communication:</p>
+<p>The MCU runs the game:</p>
 <ul>
-<li><strong>Trigger:</strong> the push button is a GPIO input with an external interrupt (EXTI), debounced with a timer. A cooldown limits the fire rate.</li>
-<li><strong>SPI master to FPGA:</strong> sends fire and pattern commands. On the FPGA’s interrupt line, the MCU reads the hit packet and the receiver index and ignores its own player ID. Damage depends on which receiver was hit (for example, more for chest or back than for a shoulder) and is subtracted from health.</li>
-<li><strong>Audio:</strong> a basic timer (TIM6) triggers the on-chip digital-to-analog converter (DAC) through DMA at 16 kHz, playing 8-bit sound samples stored in flash. The output goes through an LM386 amplifier to the speaker. (The DAC is not used in any lab.)</li>
-<li><strong>Wi-Fi:</strong> UART at 115200 baud to the ESP8266. Hit events go out to the scoreboard. When one player’s health reaches zero, the scoreboard sends a game-over message back so the other unit plays its win sound.</li>
+<li><strong>Game logic:</strong> times each round and decides the result.</li>
+<li><strong>SPI:</strong> acts as the master and communicates with the FPGA.</li>
+<li><strong>LCD:</strong> shows animations, results and reaction time over I2C.</li>
+<li><strong>Audio:</strong> plays 8 kHz sounds from flash using the DAC and DMA, through an LM386 amplifier.</li>
+<li><strong>IMU:</strong> reads a BMI160 over I2C to catch an early draw.</li>
+<li><strong>Wi-Fi:</strong> talks to the ESP8266 over UART.</li>
 </ul>
 </section>
 <section id="performance-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="performance-parameters">Performance Parameters</h2>
-<p><strong>IR packet:</strong> 8 bits: a 4-bit shooter ID followed by its bitwise inverse as an error check. Damage is not sent; the target works it out from which receiver was hit. The timing is modeled on Sony’s SIRC remote protocol, with a base time unit of T = 600 µs:</p>
-<ul>
-<li>Start burst: 2.4 ms mark, then a 0.6 ms space.</li>
-<li>A 0 bit is a 0.6 ms mark and a 1 bit is a 1.2 ms mark; each is followed by a 0.6 ms space.</li>
-<li>A worst-case packet takes 2.4 + 0.6 + 8 × 1.8 = <strong>17.4 ms</strong>.</li>
-<li>The shortest mark is 0.6 ms ≈ 23 carrier cycles, above the roughly 10-cycle minimum burst that 38 kHz receivers require.</li>
-</ul>
+<p>Each IR packet has 8 bits: a 4-bit player ID, then its inverse as an error check.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Carrier on</th>
+<th>Carrier off</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Header</td>
+<td>1.8 ms</td>
+<td>0.6 ms</td>
+</tr>
+<tr class="even">
+<td>Bit 1</td>
+<td>1.2 ms</td>
+<td>0.6 ms</td>
+</tr>
+<tr class="odd">
+<td>Bit 0</td>
+<td>0.6 ms</td>
+<td>0.6 ms</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Parameter</th>
@@ -250,43 +268,43 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Carrier divider</td>
-<td>48 MHz / 38 kHz</td>
-<td>1263 (38.005 kHz, 0.01% error)</td>
+<td>Carrier frequency</td>
+<td>24 MHz / 632</td>
+<td>37.97 kHz</td>
 </tr>
 <tr class="even">
-<td>Max fire rate</td>
-<td>250 ms cooldown ≫ 17.4 ms packet</td>
-<td>4 shots/s</td>
+<td>Packet length</td>
+<td>2.4 + 4 × 1.8 + 4 × 1.2 ms</td>
+<td>14.4 ms</td>
 </tr>
 <tr class="odd">
-<td>Audio timer reload</td>
-<td>80 MHz / 16 kHz</td>
-<td>5000</td>
+<td>Minimum time between shots</td>
+<td>14.4 ms + 4.8 ms gap</td>
+<td>19.2 ms</td>
 </tr>
 <tr class="even">
+<td>Audio timer period</td>
+<td>80 MHz / 8 kHz</td>
+<td>10,000 cycles</td>
+</tr>
+<tr class="odd">
 <td>Audio storage</td>
-<td>16 kHz × 1 B × 1 s × 3 effects</td>
-<td>48 KB of 256 KB flash</td>
-</tr>
-<tr class="odd">
-<td>UART hit message</td>
-<td>32 B × 10 bits / 115200 baud</td>
-<td>2.8 ms</td>
+<td>8 kHz × 1 B × ~10 s</td>
+<td>~80 KB of 256 KB flash</td>
 </tr>
 <tr class="even">
-<td>LED animation</td>
-<td>8 LEDs × 50 frames/s × 2 s</td>
-<td>100 B of 128 KB SPRAM</td>
+<td>UART message</td>
+<td>32 B × 10 bits / 125,000 baud</td>
+<td>2.6 ms</td>
 </tr>
 <tr class="odd">
-<td>Battery life</td>
-<td>~200 mA (board + ESP8266) from 5000 mAh pack</td>
+<td>Portable charger life</td>
+<td>5000 mAh / ~200 mA</td>
 <td>~25 h</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Riskiest element:</strong> IR range and decoding reliability under ambient light, where sunlight and fluorescent lighting can cause false or missed hits. We will bench-test the transmit/receive chain at several distances first, before building the rest of the system.</p>
+<p><strong>Riskiest element:</strong> IR range and reliability under room lighting. We will test the IR link first.</p>
 </section>
 <section id="system-diagram" class="level2">
 <h2 class="anchored" data-anchor-id="system-diagram">System Diagram</h2>
@@ -312,13 +330,15 @@ Figure&nbsp;1: High-level block diagram from the revised proposal.
 <section id="project-specifications" class="level2">
 <h2 class="anchored" data-anchor-id="project-specifications">Project Specifications</h2>
 <ul>
-<li>A shot registers as a hit at 5 m or more indoors and is never mistaken for the shooter’s own shot.</li>
-<li>The hit is shown on the LEDs and with a sound within 100 ms of the receiver decoding it.</li>
-<li>The scoreboard updates within 1 s of a hit and shows which body segment was hit.</li>
-<li>The win/lose sound and LED pattern play when a player’s health reaches zero.</li>
-<li>Each unit runs at least 1 hour on battery while untethered.</li>
+<li>A hit registers from at least 3 feet indoors.</li>
+<li>A player’s own shots and stray IR are ignored.</li>
+<li>Both units play “DRAW!” together after a random 2–5 s wait.</li>
+<li>Firing before “DRAW!” loses the round.</li>
+<li>Each hit plays a sound and an LCD animation.</li>
+<li>The LCD shows the winner and the reaction time.</li>
+<li>A round can be started from a web page, which shows who won and why.</li>
 </ul>
-<p><a href="./projectSpecs.html" target="_blank">Project Proposal Specs</a></p>
+<p>See the full list in <a href="./projectSpecs.html" target="_blank">Project Proposal Specs</a>.</p>
 
 
 </section>
