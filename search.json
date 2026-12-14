@@ -4,7 +4,7 @@
     "href": "team.html",
     "title": "Meet the Team",
     "section": "",
-    "text": "Joaquin Gonzalez-Salgado\nJoaquin is an Electrical & Computer Engineering student at Harvey Mudd College (Class of 2028) interested in analog design, PCB layout and bring-up, RF circuits, and embedded systems. He does research in the Analog Circuit Lab on low-noise analog front ends and firmware for USDA instruments, and will be working at Harbinger Motors as a power electronics engineer in the Spring and at MiniMed as a firmware engineer in the Summer.\nLinkedIn | GitHub | Portfolio\n\n\n\n\n\nBen Phung\nBen is an engineering student at Harvey Mudd College (Class of 2028) from Los Angeles, interested in embedded systems, PCB design, robotics, and prototyping. His work includes PCB design and verification for the MuddSub autonomous underwater vehicle, a pediatric bronchoscopy device project, and an internship at DataPillar.\nGitHub | Portfolio"
+    "text": "Joaquin Gonzalez-Salgado\nJoaquin is an Electrical & Computer Engineering student at Harvey Mudd College (Class of 2028) interested in analog design, PCB layout and bring-up, RF circuits, and embedded systems. He does research in the Analog Circuit Lab on low-noise analog front ends and firmware for USDA instruments, and will be working at Harbinger Motors as a power electronics engineer in the Spring and at MiniMed as a firmware engineer in the Summer.\nLinkedIn | GitHub | Portfolio\n\n\n\n\n\nBen Phung\nBen is an engineering student at Harvey Mudd College (Class of 2028) from Los Angeles, interested in embedded systems, PCB design, robotics, and prototyping. His work includes PCB design and verification for the MuddSub autonomous underwater vehicle, a pediatric bronchoscopy device project, and an internship at DataPillar.\nGitHub | Portfolio\n\n\n\n\n\n\nThe team with the finished blasters and vests."
   },
   {
     "objectID": "references.html",
@@ -88,14 +88,14 @@
     "href": "index.html",
     "title": "E155 Final Project",
     "section": "",
-    "text": "We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (Upduino FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call “DRAW!” together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.\nThe FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.\nAll source code is in the GitHub repository."
+    "text": "We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (Upduino FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call “DRAW!” together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.\nThe FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.\nAll source code is in the GitHub repository.\n\n\n\n\n\n\nFigure 1: Both players with blasters drawn."
   },
   {
     "objectID": "index.html#abstract",
     "href": "index.html#abstract",
     "title": "E155 Final Project",
     "section": "",
-    "text": "We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (Upduino FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call “DRAW!” together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.\nThe FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.\nAll source code is in the GitHub repository."
+    "text": "We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (Upduino FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call “DRAW!” together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.\nThe FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.\nAll source code is in the GitHub repository.\n\n\n\n\n\n\nFigure 1: Both players with blasters drawn."
   },
   {
     "objectID": "index.html#demo-video",
@@ -116,14 +116,14 @@
     "href": "index.html#system-block-diagram",
     "title": "E155 Final Project",
     "section": "System Block Diagram",
-    "text": "System Block Diagram\n\n\n\n\n\n\nFigure 1: Block diagram of one player unit: FPGA blocks (blue), MCU blocks (red) and external parts.\n\n\n\nThe design splits the work as follows:\n\nFPGA: generates the carrier, encodes and decodes packets, filters hits by player ID, and signals each shot and valid hit to the MCU.\nMCU: runs the game state, audio, LCD and IMU, and talks to the ESP8266.\nESP8266: hosts the game website and sends messages between the two MCUs.\n\nSee FPGA Design and MCU Design for details."
+    "text": "System Block Diagram\n\n\n\n\n\n\nFigure 2: Block diagram of one player unit: FPGA blocks (blue), MCU blocks (red) and external parts.\n\n\n\nThe design splits the work as follows:\n\nFPGA: generates the carrier, encodes and decodes packets, filters hits by player ID, and signals each shot and valid hit to the MCU.\nMCU: runs the game state, audio, LCD and IMU, and talks to the ESP8266.\nESP8266: hosts the game website and sends messages between the two MCUs.\n\nSee FPGA Design and MCU Design for details."
   },
   {
     "objectID": "index.html#the-ir-link",
     "href": "index.html#the-ir-link",
     "title": "E155 Final Project",
     "section": "The IR Link",
-    "text": "The IR Link\nEach shot is a short packet identifying the shooter:\n\n\n\nElement\nCarrier on (mark)\nCarrier off (space)\n\n\n\n\nHeader\n1.8 ms\n0.6 ms\n\n\nBit 1\n1.2 ms\n0.6 ms\n\n\nBit 0\n0.6 ms\n0.6 ms\n\n\nEnd of packet\n—\n4.8 ms before the next shot\n\n\n\nThe 8 data bits are the 4-bit shooter ID followed by its inverse. The inverse protects against noise and errors.\n\n\n\nPlayer\nID\nPacket sent\n\n\n\n\nPlayer 1\n1010\n1010 0101\n\n\nPlayer 2\n1100\n1100 0011\n\n\n\n\n\n\n\n\n\nFigure 2: Player 1’s IR packet. Shaded blocks are 38 kHz carrier bursts.\n\n\n\n\n\n\n\n\n\nFigure 3: Oscilloscope trace of the TSOP4838 output for a Player 1 packet.\n\n\n\nEvery packet has four 1s and four 0s, so it lasts 1.8 + 0.6 + 4 × 1.8 + 4 × 1.2 = 14.4 ms, plus a 4.8 ms gap. The shortest mark is about 23 carrier cycles, above the TSOP4838’s minimum burst length.\nThe TSOP4838 strips the carrier and outputs a low pulse per burst, which the FPGA times to tell a header, 1 and 0 apart."
+    "text": "The IR Link\nEach shot is a short packet identifying the shooter:\n\n\n\nElement\nCarrier on (mark)\nCarrier off (space)\n\n\n\n\nHeader\n1.8 ms\n0.6 ms\n\n\nBit 1\n1.2 ms\n0.6 ms\n\n\nBit 0\n0.6 ms\n0.6 ms\n\n\nEnd of packet\n—\n4.8 ms before the next shot\n\n\n\nThe 8 data bits are the 4-bit shooter ID followed by its inverse. The inverse protects against noise and errors.\n\n\n\nPlayer\nID\nPacket sent\n\n\n\n\nPlayer 1\n1010\n1010 0101\n\n\nPlayer 2\n1100\n1100 0011\n\n\n\n\n\n\n\n\n\nFigure 3: Player 1’s IR packet. Shaded blocks are 38 kHz carrier bursts.\n\n\n\n\n\n\n\n\n\nFigure 4: Oscilloscope trace of the TSOP4838 output for a Player 1 packet.\n\n\n\nEvery packet has four 1s and four 0s, so it lasts 1.8 + 0.6 + 4 × 1.8 + 4 × 1.2 = 14.4 ms, plus a 4.8 ms gap. The shortest mark is about 23 carrier cycles, above the TSOP4838’s minimum burst length.\nThe TSOP4838 strips the carrier and outputs a low pulse per burst, which the FPGA times to tell a header, 1 and 0 apart."
   },
   {
     "objectID": "index.html#new-hardware",
@@ -137,14 +137,14 @@
     "href": "index.html#schematic",
     "title": "E155 Final Project",
     "section": "Schematic",
-    "text": "Schematic\n\n\n\n\n\n\nFigure 4: Schematic of one player unit on the E155 development board."
+    "text": "Schematic\n\n\n\n\n\n\nFigure 5: Schematic of one player unit on the E155 development board."
   },
   {
     "objectID": "index.html#mechanical-design",
     "href": "index.html#mechanical-design",
     "title": "E155 Final Project",
     "section": "Mechanical Design",
-    "text": "Mechanical Design\nWe designed the vest and blaster in SolidWorks and 3D-printed them. The vest (about 8.0 × 6.5 × 2.75 in) has a base for the development board and portable charger, and a removable top plate for the LCD and speaker. The open sides leave room for wiring, and slots in the back take Velcro straps. The blaster holds the trigger, IR LED and IMU.\n\n\n\n\n\n\n\n\n\nFigure 5: Full vest assembly (base and top plate).\n\n\n\n\n\n\n\n\n\n\n\nFigure 6: Vest top plate, with cut-outs for the LCD and the speaker mount.\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 7: Vest base without the top plate: board recess (left) and portable charger pocket (right).\n\n\n\n\n\n\n\n\n\n\n\nFigure 8: Back of the vest, showing the slots for the straps.\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 9: Blaster body."
+    "text": "Mechanical Design\nWe designed the vest and blaster in SolidWorks and 3D-printed them. The vest (about 8.0 × 6.5 × 2.75 in) has a base for the development board and portable charger, and a removable top plate for the LCD and speaker. The open sides leave room for wiring, and slots in the back take Velcro straps. The blaster holds the trigger, IR LED and IMU.\n\n\n\n\n\n\n\n\n\nFigure 6: Full vest assembly (base and top plate).\n\n\n\n\n\n\n\n\n\n\n\nFigure 7: Vest top plate, with cut-outs for the LCD and the speaker mount.\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 8: Vest base without the top plate: board recess (left) and portable charger pocket (right).\n\n\n\n\n\n\n\n\n\n\n\nFigure 9: Back of the vest, showing the slots for the straps.\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 10: Blaster body.\n\n\n\n\n\n\n\n\n\nFigure 11: The finished vests and blasters. Each vest carries the LCD, speaker and circuit board."
   },
   {
     "objectID": "index.html#bill-of-materials",

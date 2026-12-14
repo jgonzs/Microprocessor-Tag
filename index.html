@@ -192,6 +192,16 @@ ul.task-list li input[type="checkbox"] {
 <p>We built a two-player infrared “cowboy duel”. Each player has a vest and a blaster, both run by one E155 development board (Upduino FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call <strong>“DRAW!”</strong> together. The first player to hit the other’s IR receiver wins. Firing early, or not firing within 5 s, loses.</p>
 <p>The FPGA sends and decodes 38 kHz IR packets carrying the player’s ID, and rejects corrupted packets and the player’s own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game’s Wi-Fi network, which keeps the two units in sync.</p>
 <p>All source code is in the <a href="https://github.com/bphung-01/Laser_Tag_Code_PCB">GitHub repository</a>.</p>
+<div id="fig-duel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two players wearing the vests and aiming orange 3D-printed blasters at the camera.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-duel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/duel-aiming.jpg" class="img-fluid figure-img" alt="Two players wearing the vests and aiming orange 3D-printed blasters at the camera.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-duel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Both players with blasters drawn.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="demo-video" class="level2">
 <h2 class="anchored" data-anchor-id="demo-video">Demo Video</h2>
@@ -216,7 +226,7 @@ ul.task-list li input[type="checkbox"] {
 <img src="images/block-diagram-hand.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Block diagram of one player unit: FPGA blocks (blue), MCU blocks (red) and external parts.
+Figure&nbsp;2: Block diagram of one player unit: FPGA blocks (blue), MCU blocks (red) and external parts.
 </figcaption>
 </figure>
 </div>
@@ -290,7 +300,7 @@ Figure&nbsp;1: Block diagram of one player unit: FPGA blocks (blue), MCU blocks 
 <img src="images/ir-packet-p1.svg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ir-packet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Player 1’s IR packet. Shaded blocks are 38 kHz carrier bursts.
+Figure&nbsp;3: Player 1’s IR packet. Shaded blocks are 38 kHz carrier bursts.
 </figcaption>
 </figure>
 </div>
@@ -300,7 +310,7 @@ Figure&nbsp;2: Player 1’s IR packet. Shaded blocks are 38 kHz carrier bursts.
 <img src="images/scope-ir-packet-p1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scope-packet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Oscilloscope trace of the TSOP4838 output for a Player 1 packet.
+Figure&nbsp;4: Oscilloscope trace of the TSOP4838 output for a Player 1 packet.
 </figcaption>
 </figure>
 </div>
@@ -327,7 +337,7 @@ Figure&nbsp;3: Oscilloscope trace of the TSOP4838 output for a Player 1 packet.
 <img src="images/schematic-hand.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-schematic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Schematic of one player unit on the E155 development board.
+Figure&nbsp;5: Schematic of one player unit on the E155 development board.
 </figcaption>
 </figure>
 </div>
@@ -344,7 +354,7 @@ Figure&nbsp;4: Schematic of one player unit on the E155 development board.
 <img src="images/cad-vest-assembly.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cad-assembly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Full vest assembly (base and top plate).
+Figure&nbsp;6: Full vest assembly (base and top plate).
 </figcaption>
 </figure>
 </div>
@@ -356,7 +366,7 @@ Figure&nbsp;5: Full vest assembly (base and top plate).
 <img src="images/cad-vest-top-plate.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cad-plate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Vest top plate, with cut-outs for the LCD and the speaker mount.
+Figure&nbsp;7: Vest top plate, with cut-outs for the LCD and the speaker mount.
 </figcaption>
 </figure>
 </div>
@@ -370,7 +380,7 @@ Figure&nbsp;6: Vest top plate, with cut-outs for the LCD and the speaker mount.
 <img src="images/cad-vest-base.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cad-base-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Vest base without the top plate: board recess (left) and portable charger pocket (right).
+Figure&nbsp;8: Vest base without the top plate: board recess (left) and portable charger pocket (right).
 </figcaption>
 </figure>
 </div>
@@ -382,7 +392,7 @@ Figure&nbsp;7: Vest base without the top plate: board recess (left) and portable
 <img src="images/cad-vest-back.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cad-back-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Back of the vest, showing the slots for the straps.
+Figure&nbsp;9: Back of the vest, showing the slots for the straps.
 </figcaption>
 </figure>
 </div>
@@ -395,7 +405,17 @@ Figure&nbsp;8: Back of the vest, showing the slots for the straps.
 <img src="images/cad-blaster.png" class="img-fluid figure-img" style="width:60.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cad-blaster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: Blaster body.
+Figure&nbsp;10: Blaster body.
+</figcaption>
+</figure>
+</div>
+<div id="fig-built-units" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two players wearing purple vest units with an LCD, speaker and circuit board, each holding an orange blaster wired to the vest.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-built-units-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/vests-and-blasters-worn.jpg" class="img-fluid figure-img" alt="Two players wearing purple vest units with an LCD, speaker and circuit board, each holding an orange blaster wired to the vest.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-built-units-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: The finished vests and blasters. Each vest carries the LCD, speaker and circuit board.
 </figcaption>
 </figure>
 </div>
