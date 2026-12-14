@@ -10,7 +10,7 @@ toc: false
 
 ### Joaquin Gonzalez-Salgado
 
-Joaquin is an Electrical & Computer Engineering student at Harvey Mudd College (Class of 2028) interested in analog design, PCB layout and bring-up, RF circuits, and embedded systems. He does research in the Analog Circuit Lab on low-noise analog front ends and firmware for USDA instruments, and will be working at Harbringer Motors as a power electronics engineer in the Spring.
+Joaquin is an Electrical & Computer Engineering student at Harvey Mudd College (Class of 2028) interested in analog design, PCB layout and bring-up, RF circuits, and embedded systems. He does research in the Analog Circuit Lab on low-noise analog front ends and firmware for USDA instruments, and will be working at Harbinger Motors as a power electronics engineer in the Spring and at MiniMed as a firmware engineer in the Summer.
 
 [LinkedIn](https://www.linkedin.com/in/joaquin-e-gs/) | [GitHub](https://github.com/jgonzs) | [Portfolio](https://jgonzs.github.io/)
 :::
@@ -26,3 +26,5 @@ Ben is an engineering student at Harvey Mudd College (Class of 2028) from Los An
 :::
 
 :::
+
+![The team with the finished blasters and vests.](images/team-back-to-back.jpg){fig-align="center" width=80% fig-alt="The team standing back to back, holding orange blasters and wearing the vest units."}

@@ -10,3 +10,13 @@
   object-fit: cover;
   border-radius: 50%;
 }
+
+/* Inline code: plain text color, no shaded box */
+p code:not(.sourceCode),
+li code:not(.sourceCode),
+td code:not(.sourceCode),
+:not(pre) > code {
+  color: inherit;
+  background-color: transparent;
+  padding: 0;
+}

@@ -12,7 +12,7 @@ title: "References"
 - [E155 Breadboard Adapter Schematic](https://hmc-e155.github.io/assets/doc/E155%20Breadboard%20Adapter%20Schematic.pdf)
 - [E155 Development Board BOM](https://hmc-e155.github.io/assets/doc/E155_v4_Dev_Board_BOM.html)
 
-## iCE40 Documentation
+## Upduino (FPGA) Documentation
 
 - [iCE40 UltraPlus Family Data Sheet](https://hmc-e155.github.io/assets/doc/FPGA-DS-02008-2-0-iCE40-UltraPlus-Family-Data-Sheet.pdf)
 - [iCE40 Oscillator Usage Guide](https://hmc-e155.github.io/assets/doc/FPGA-TN-02008-1-7-iCE40-Oscillator-Usage-Guide.pdf)

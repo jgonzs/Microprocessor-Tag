@@ -5,11 +5,13 @@ subtitle: "Cowboy Duel: Two-Player Infrared Quick-Draw Laser Tag"
 
 ## Abstract
 
-We built a two-player infrared "cowboy duel". Each player has a vest and a blaster, both run by one E155 development board (iCE40 UP5K FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call **"DRAW!"** together. The first player to hit the other's IR receiver wins. Firing early, or not firing within 5 s, loses.
+We built a two-player infrared "cowboy duel". Each player has a vest and a blaster, both run by one E155 development board (Upduino FPGA + STM32L432KC MCU). Both units wait the same random 2–5 s, then call **"DRAW!"** together. The first player to hit the other's IR receiver wins. Firing early, or not firing within 5 s, loses.
 
 The FPGA sends and decodes 38 kHz IR packets carrying the player's ID, and rejects corrupted packets and the player's own shots. The MCU runs the game, plays sounds and drives a 1602 LCD. An ESP8266 on each unit hosts or joins the game's Wi-Fi network, which keeps the two units in sync.
 
 All source code is in the [GitHub repository](https://github.com/bphung-01/Laser_Tag_Code_PCB).
+
+![Both players with blasters drawn.](images/duel-aiming.jpg){#fig-duel fig-alt="Two players wearing the vests and aiming orange 3D-printed blasters at the camera."}
 
 ## Demo Video
 
@@ -67,7 +69,7 @@ The TSOP4838 strips the carrier and outputs a low pulse per burst, which the FPG
 These parts were not covered in the E155 labs:
 
 - **TSOP4838 IR receiver.** Its output goes low during a 38 kHz burst and ignores unmodulated light.
-- **iCE40 hard SPI macro (SB_SPI).** The FPGA's built-in SPI block. We used it as an SPI slave so the MCU could arm the blaster, but left it out of the final build.
+- **Hard SPI macro (SB_SPI).** The FPGA's built-in SPI block, used as an SPI slave so the MCU can arm the blaster.
 - **940 nm IR LED with a 2N3906 transistor.** The transistor supplies more current than an FPGA pin can, for longer range.
 - **BMI160 6-axis IMU.** Communicates over I2C to detect an early draw.
 - **1602 LCD.** Communicates over I2C to show animations and results.
@@ -79,28 +81,30 @@ These parts were not covered in the E155 labs:
 
 ## Mechanical Design
 
-We designed the vest and blaster in SolidWorks and 3D-printed them. The vest (about 8.0 × 6.5 × 2.75 in) has a base for the development board and battery, and a removable top plate for the LCD and speaker. The open sides leave room for wiring, and slots in the back take Velcro straps. The blaster holds the trigger, IR LED and IMU.
+We designed the vest and blaster in SolidWorks and 3D-printed them. The vest (about 8.0 × 6.5 × 2.75 in) has a base for the development board and portable charger, and a removable top plate for the LCD and speaker. The open sides leave room for wiring, and slots in the back take Velcro straps. The blaster holds the trigger, IR LED and IMU.
 
 ::: {layout-ncol=2}
 ![Full vest assembly (base and top plate).](images/cad-vest-assembly.png){#fig-cad-assembly}
 
 ![Vest top plate, with cut-outs for the LCD and the speaker mount.](images/cad-vest-top-plate.png){#fig-cad-plate}
 
-![Vest base without the top plate: board recess (left) and battery pocket (right).](images/cad-vest-base.png){#fig-cad-base}
+![Vest base without the top plate: board recess (left) and portable charger pocket (right).](images/cad-vest-base.png){#fig-cad-base}
 
 ![Back of the vest, showing the slots for the straps.](images/cad-vest-back.png){#fig-cad-back}
 :::
 
 ![Blaster body.](images/cad-blaster.png){#fig-cad-blaster width=60%}
 
+![The finished vests and blasters. Each vest carries the LCD, speaker and circuit board.](images/vests-and-blasters-worn.jpg){#fig-built-units fig-alt="Two players wearing purple vest units with an LCD, speaker and circuit board, each holding an orange blaster wired to the vest."}
+
 ## Bill of Materials
 
 | Component | Part Number | Qty | Unit Cost | Total | Source |
 |---|---|---:|---:|---:|---|
-| E155 Development Board (iCE40 UP5K + STM32L432KC) | — | 2 | $0.00 | $0.00 | Already owned |
+| E155 Development Board (Upduino + STM32L432KC) | — | 2 | $0.00 | $0.00 | Already owned |
 | WiFi ESP click (ESP8266) | — | 2 | $0.00 | $0.00 | Digital Lab |
 | 8 Ω speaker | 701715519671 | 1 | $9.99 | $9.99 | Ordered |
-| Anker USB battery pack | — | 2 | $0.00 | $0.00 | Stockroom |
+| Anker portable charger | — | 2 | $0.00 | $0.00 | Stockroom |
 | 940 nm IR LED | OED-EL-1L1 | 10 | $0.00 | $0.00 | Stockroom |
 | IR receiver module | TSOP4838 | 5 | $0.00 | $0.00 | Stockroom |
 | 1602 I2C LCD | LCD1602 | 2 | $0.00 | $0.00 | 1 ordered, 1 already owned |
